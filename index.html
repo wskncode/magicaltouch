@@ -1859,6 +1859,11 @@
       margin-top: 2px;
     }
 
+    .how-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto;padding:0}
+    .how-steps li{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px;text-align:left}
+    .how-steps li span{color:var(--text-muted);font-size:.95rem}
+    .how-steps a{color:var(--accent)}
+    @media (max-width:700px){.how-steps{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -1905,21 +1910,21 @@
           </span>
           <span>macOS 12+ · Apple Silicon Native (M1–M4)</span>
         </div>
-        <h1 id="hero-heading">Supercharge your Magic Mouse.<br>The gestures Apple forgot.</h1>
+        <h1 id="hero-heading">Tap, right-click and drag on your Magic Mouse<br>like it was a trackpad.</h1>
         <p class="lead">
-          Silent 1-finger tap-to-click, 2-finger right-click, and 3-finger middle click free forever—plus fluid 3-finger drag, CAD/3D orbit, pinch zoom, and modifier-key window swipes for Apple Silicon.
+          A free menu bar app for Apple Silicon Macs. Tap-to-click, 2-finger right-click and 3-finger middle click are free forever. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.0/MagicalTouch-1.4.0-b101.dmg" class="btn btn-primary btn-lg">
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Download Free (Build 101)</span>
+            <span>Download free for Mac</span>
           </a>
           <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=hero" class="btn btn-secondary btn-lg">
-            <span>Get Pro $4.99 with LAUNCH</span>
+            <span>Get Pro $4.99 (LAUNCH)</span>
           </a>
         </div>
         <p class="hero-footnote">
-          Free features (silent tap-to-click, 2-finger right-click, 3-finger middle click) remain <strong>100% free forever</strong> · Includes <strong>14-day full Pro trial</strong> for the rest · One-time $10 purchase ($4.99 with code LAUNCH until Dec 10) · No subscription.
+          <strong>14-day full Pro trial</strong> included · Pro is a one-time $10 ($4.99 with code LAUNCH until Dec 10) · No subscription.
           <br>First launch: Magical Touch is signed but not yet notarized, so macOS may ask you to confirm. If macOS blocks it, use System Settings &gt; Privacy &amp; Security &gt; Open Anyway (older macOS: right-click &gt; Open). <a href="#faq">Steps in the FAQ</a>.
         </p>
 
@@ -1951,7 +1956,7 @@
               </div>
             </div>
             <div class="showcase-info">
-              <div class="section-tag">Zero Fatigue</div>
+              <div class="section-tag">Why Magical Touch</div>
               <h3>Keep the sleek hardware.<br>Ditch the stiff mechanical click.</h3>
               <p>
                 The Magic Mouse possesses one of the most advanced capacitive multi-touch surfaces in the world. Magical Touch turns it into the responsive trackpad-mouse hybrid it was meant to be.
@@ -1959,7 +1964,7 @@
               <div class="pill-list">
                 <div class="pill-item">
                   <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Silent capacitive tap-to-click:</strong> Rest your fingers gently and tap effortlessly. No loud click noise, no finger strain.</span>
+                  <span><strong>Silent capacitive tap-to-click:</strong> Tap lightly instead of pressing the mechanical click.</span>
                 </div>
                 <div class="pill-item">
                   <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -1988,6 +1993,19 @@
       </div>
     </section>
 
+    <!-- How it works -->
+    <section class="section how-it-works" id="how" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="how-heading">Working in 3 steps</h2>
+        </div>
+        <ol class="how-steps">
+          <li><strong>1. Download</strong><span>Get the free DMG and drag Magical Touch to Applications.</span></li>
+          <li><strong>2. Allow it once</strong><span>It is not notarized yet, so macOS asks once. <a href="#faq">Steps in the FAQ</a>.</span></li>
+          <li><strong>3. Tap</strong><span>Tap the Magic Mouse glass. The 14-day Pro trial is included.</span></li>
+        </ol>
+      </div>
+    </section>
     <!-- Video Demo Section -->
     <section class="section section-video" id="demo" aria-labelledby="demo-heading">
       <div class="container">
@@ -2029,7 +2047,7 @@
         <div class="section-header">
           <span class="section-tag">Core Capabilities</span>
           <h2 class="section-title" id="features-heading">Designed specifically for how you work on Mac</h2>
-          <p class="section-desc">Native Swift app. Runs quietly from your menu bar.</p>
+          <p class="section-desc">Runs quietly from your menu bar.</p>
         </div>
 
         <div class="features-grid">
@@ -2040,7 +2058,7 @@
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
             </div>
             <h4>Silent Tap-to-Click</h4>
-            <p>Tap gently on the glass surface for left click. Eliminates finger strain and noisy physical clicking while working or studying.</p>
+            <p>Tap gently on the glass surface for left click. Tap lightly for a left click instead of pressing the mechanical button.</p>
           </div>
 
           <!-- Feature 2: Two-Finger Right Click -->
@@ -2200,7 +2218,7 @@
 <tr class="tier-row tier-free">
                   <th scope="row">
                     <strong>Silent Tap-to-Click</strong>
-                    <span class="row-subtext">Zero mechanical force, no finger strain or fatigue</span>
+                    <span class="row-subtext">Tap lightly instead of pressing the mechanical button</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes</span></td>
                   <td class="center"><span class="tag-no">— Mechanical click only</span></td>
@@ -2351,7 +2369,7 @@
                   <span class="comp-item-val highlight">✓ Yes</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Zero mechanical force, no finger strain or fatigue.</p>
+                  <p class="comp-item-desc">Tap lightly instead of pressing the mechanical button.</p>
                   <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Yes</span></div>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">— Mechanical only</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
@@ -2523,8 +2541,8 @@
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Clean Native Interface</span>
-          <h2 class="section-title" id="screenshots-heading">Built with Apple design standards</h2>
-          <p class="section-desc">Intuitive, unobtrusive menu bar app that feels like a native macOS System Setting.</p>
+          <h2 class="section-title" id="screenshots-heading">Every setting in one menu bar window</h2>
+          <p class="section-desc">See the real app: gestures, touch area, sensitivity and license.</p>
         </div>
 
         <div class="tab-nav" role="tablist" aria-label="Magical Touch Interface Screenshots">
@@ -2805,15 +2823,15 @@
 
         <!-- Final CTA -->
         <div class="cta-banner">
-          <h2>Ready for a lighter, quieter Magic Mouse?</h2>
-          <p>Download the free Build 101 DMG today and experience silent tap-to-click within seconds.</p>
+          <h2>Ready to tap instead of press?</h2>
+          <p>Download the free app, tap once, and feel the difference. Pro features are free for 14 days.</p>
           <div class="hero-actions">
             <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.0/MagicalTouch-1.4.0-b101.dmg" class="btn btn-primary btn-lg">
               <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Download Free (Build 101)</span>
+              <span>Download free for Mac</span>
             </a>
             <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=faq" class="btn btn-secondary btn-lg">
-              <span>Get Pro $4.99 with LAUNCH</span>
+              <span>Get Pro $4.99 (LAUNCH)</span>
             </a>
           </div>
         </div>
