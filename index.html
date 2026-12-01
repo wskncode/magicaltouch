@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Magical Touch: Trackpad gestures for Apple Magic Mouse</title>
+  <title>Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse</title>
   <meta name="description" content="Trackpad gestures for Apple Magic Mouse on macOS. Silent tap-to-click, 2-finger right-click, 3-finger middle click, 3-finger drag, CAD 3D orbit, and window swipes. Free tap, right-click, and middle click forever.">
   <link rel="icon" type="image/png" href="assets/icon.png">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Magical Touch: Trackpad gestures for Apple Magic Mouse">
+  <meta property="og:title" content="Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse">
   <meta property="og:description" content="Trackpad gestures for Apple Magic Mouse on macOS. Silent tap-to-click, 2-finger right-click, 3-finger middle click, 3-finger drag, CAD 3D orbit, and window swipes. Free tap, right-click, and middle click forever.">
   <meta property="og:image" content="https://wskncode.github.io/magicaltouch/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -481,6 +481,28 @@
     }
 
     /* Features Grid */
+    /* 1-2-3 taps */
+    .taps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 760px; margin: 36px auto 0; }
+    .tap-card { position: relative; background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 22px 16px 18px; text-align: center; }
+    .tap-mouse { color: var(--accent); display: block; margin: 0 auto 10px; }
+    .tap-num { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+    .tap-title { font-size: 1.25rem; font-weight: 700; margin: 4px 0 6px; color: var(--text); -webkit-text-fill-color: var(--text); background: none; }
+    .tap-use { font-size: 0.92rem; color: var(--text-muted); line-height: 1.45; }
+    .tap-free { position: absolute; top: 12px; right: 12px; }
+    .pro-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
+    .pro-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+    .pro-list h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .pro-list p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
+    .pro-actions { margin-top: 28px; }
+    @media (max-width: 640px) {
+      .taps { gap: 10px; }
+      .tap-card { padding: 18px 8px 14px; border-radius: 14px; }
+      .tap-title { font-size: 1.02rem; }
+      .tap-use { font-size: 0.82rem; }
+      .tap-free { position: static; display: inline-block; margin-top: 8px; }
+      .pro-list { grid-template-columns: 1fr; }
+    }
+
     .features-group-title { font-size: 1.15rem; font-weight: 700; margin: 8px 0 16px; color: var(--text); }
     .features-group-title span { font-size: 0.9rem; font-weight: 500; color: var(--text-dim); margin-left: 8px; }
     .features-group-pro { margin-top: 44px; }
@@ -1920,9 +1942,9 @@
           </span>
           <span>v1.4.1 · macOS 12+ · Apple Silicon (M1–M4) · Free + 14-day Pro trial, no card</span>
         </div>
-        <h1 id="hero-heading">Tap, right-click and drag on your Magic Mouse<br>like it was a trackpad.</h1>
+        <h1 id="hero-heading">Tap 1, 2 or 3 fingers<br>on your Magic Mouse.</h1>
         <p class="lead">
-          A free menu bar app for Apple Silicon Macs. Tap-to-click, 2-finger right-click and 3-finger middle click are free forever. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.
+          Click, right-click and middle-click with a tap. Free forever, in a menu bar app for Apple Silicon Macs. Then Pro adds more.
         </p>
         <div class="hero-actions">
           <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg">
@@ -1937,6 +1959,30 @@
           <strong>14-day full Pro trial</strong> included · Pro is a one-time $10 ($4.99 with code LAUNCH until Dec 10<span id="launch-left"></span>) · No subscription.
           <br>Not notarized yet, so macOS asks you to allow it once. <a href="#faq">Steps in the FAQ</a>.
         </p>
+
+        <ol class="taps" aria-label="Free tap gestures">
+          <li class="tap-card">
+            <svg class="tap-mouse" width="46" height="78" viewBox="0 0 46 78" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="75" rx="21.5" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><circle cx="23" cy="26" r="5.5" fill="currentColor"/></svg>
+            <div class="tap-num">1 finger</div>
+            <h2 class="tap-title">Click</h2>
+            <p class="tap-use">Tap instead of pressing.</p>
+            <span class="feature-badge badge-free tap-free">Free</span>
+          </li>
+          <li class="tap-card">
+            <svg class="tap-mouse" width="46" height="78" viewBox="0 0 46 78" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="75" rx="21.5" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><circle cx="15" cy="30" r="5.5" fill="currentColor"/><circle cx="31" cy="30" r="5.5" fill="currentColor"/></svg>
+            <div class="tap-num">2 fingers</div>
+            <h2 class="tap-title">Right-click</h2>
+            <p class="tap-use">Open the context menu.</p>
+            <span class="feature-badge badge-free tap-free">Free</span>
+          </li>
+          <li class="tap-card">
+            <svg class="tap-mouse" width="46" height="78" viewBox="0 0 46 78" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="75" rx="21.5" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><circle cx="23" cy="20" r="5.5" fill="currentColor"/><circle cx="13" cy="36" r="5.5" fill="currentColor"/><circle cx="33" cy="36" r="5.5" fill="currentColor"/></svg>
+            <div class="tap-num">3 fingers</div>
+            <h2 class="tap-title">Middle-click</h2>
+            <p class="tap-use">Open a link in a background tab.</p>
+            <span class="feature-badge badge-free tap-free">Free</span>
+          </li>
+        </ol>
 
         <!-- Showcase Card -->
         <div class="showcase-card">
@@ -1999,6 +2045,27 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Then Pro adds more -->
+    <section class="section pro-more" id="pro-more" aria-labelledby="pro-more-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pro</span>
+          <h2 class="section-title" id="pro-more-heading">Then Pro adds more.</h2>
+          <p class="section-desc">Try everything free for 14 days, then keep it with a one-time license.</p>
+        </div>
+        <ul class="pro-list">
+          <li><h3>Three-finger drag</h3><p>Rest three fingers and move to drag windows and select text.</p></li>
+          <li><h3>Window swipes</h3><p>Swipe up or down with three fingers to run a window action.</p></li>
+          <li><h3>3D orbit</h3><p>Orbit in Blender, Maya and Unity with a three-finger middle drag.</p></li>
+          <li><h3>Pinch to zoom &amp; rotate</h3><p>Pinch two fingers to zoom, twist them to rotate.</p></li>
+        </ul>
+        <div class="hero-actions pro-actions">
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
+          <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=pro_more" class="btn btn-secondary btn-lg"><span>Get Pro $4.99 (LAUNCH)</span></a>
         </div>
       </div>
     </section>
