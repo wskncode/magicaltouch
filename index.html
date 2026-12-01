@@ -1933,6 +1933,137 @@
     .how-steps li span{color:var(--text-muted);font-size:.95rem}
     .how-steps a{color:var(--accent)}
     @media (max-width:700px){.how-steps{grid-template-columns:1fr}}
+
+    /* Before -> After -> Impact Transformation */
+    .transform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .transform-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      min-width: 0;
+    }
+
+    .transform-card--after {
+      border-color: rgba(56, 189, 248, 0.34);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.12) 0%, rgba(18, 24, 38, 0.86) 100%);
+    }
+
+    .transform-card--impact {
+      border-color: rgba(52, 211, 153, 0.32);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.10) 0%, rgba(18, 24, 38, 0.86) 100%);
+    }
+
+    .transform-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .transform-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .transform-card--after .transform-pill {
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .transform-card--impact .transform-pill {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+
+    .transform-context {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .transform-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .transform-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .transform-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .transform-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .transform-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--text-dim);
+    }
+
+    .transform-card--after .transform-icon {
+      color: var(--accent);
+    }
+
+    .transform-card--impact .transform-icon {
+      color: var(--success);
+    }
+
+    @media (max-width: 900px) {
+      .transform-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .transform-card {
+        padding: 20px 18px;
+        border-radius: 16px;
+      }
+      .transform-list li {
+        font-size: 0.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2087,6 +2218,88 @@
         <div class="hero-actions pro-actions">
           <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
           <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=pro_more" class="btn btn-secondary btn-lg"><span>Get Pro $4.99 (LAUNCH)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before -> After -> Impact Transformation -->
+    <section class="section" id="transformation" aria-labelledby="transformation-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Workflow Transformation</span>
+          <h2 class="section-title" id="transformation-heading">Before, after, and the impact</h2>
+          <p class="section-desc">Keep your physical click and native 2-finger Spaces swipe. Add Free taps and Pro gestures on top.</p>
+        </div>
+
+        <div class="transform-grid">
+          <!-- Before -->
+          <article class="transform-card" aria-labelledby="transform-before-title">
+            <div class="transform-stage">
+              <span class="transform-pill">Before</span>
+              <span class="transform-context">Default macOS</span>
+            </div>
+            <h3 id="transform-before-title">Physical click and Spaces swipe only</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                <span><strong>Stock input only:</strong> Physical click and Apple's native 2-finger Spaces swipe only.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span><strong>No taps:</strong> No 1-finger tap-to-click, 2-finger tap right-click, or 3-finger tap middle-click.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span><strong>No Pro gestures:</strong> No 3-finger drag, no 3-finger Up/Down window actions, and no pinch or rotate.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- After -->
+          <article class="transform-card transform-card--after" aria-labelledby="transform-after-title">
+            <div class="transform-stage">
+              <span class="transform-pill">After</span>
+              <span class="transform-context">Magical Touch v1.4.1</span>
+            </div>
+            <h3 id="transform-after-title">Keep your click. Add taps and Pro gestures.</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Free forever:</strong> 1-finger tap-to-click, 2-finger tap right-click, 3-finger tap middle-click, and adjustable active surface boundaries.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Pro (14-day trial, $4.99 LAUNCH / $10 regular):</strong> 3-finger drag, CAD/3D middle-drag orbit, 3-finger Up/Down window swipes (8 actions + modifier secondary action), pinch &amp; rotate.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Physical click stays:</strong> Press normally anytime; Apple's native 2-finger Spaces swipe stays untouched.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Impact -->
+          <article class="transform-card transform-card--impact" aria-labelledby="transform-impact-title">
+            <div class="transform-stage">
+              <span class="transform-pill">Impact</span>
+              <span class="transform-context">Daily workflow</span>
+            </div>
+            <h3 id="transform-impact-title">Taps, drag, and 1-swipe window control</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Trackpad-style taps:</strong> Tap 1, 2, or 3 fingers for click, right-click, and middle-click on browser tabs.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Drag without holding:</strong> Move windows, select text, and orbit CAD/3D viewports with 3-finger drag.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>1-swipe window control:</strong> Trigger 8 window actions up or down, plus modifier secondary actions, while keeping your physical click.</span>
+              </li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
