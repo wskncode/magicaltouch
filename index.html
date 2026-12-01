@@ -249,42 +249,35 @@
 
     /* Hero */
     .hero {
-      padding: 40px 0 36px;
-      text-align: center;
+      padding: 36px 0 32px;
+      text-align: left;
     }
 
-    .badge {
-      display: inline-flex;
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 40px;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(37, 99, 235, 0.12);
-      border: 1px solid rgba(37, 99, 235, 0.32);
-      border-radius: 999px;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .hero-eyebrow {
       font-size: 0.86rem;
       font-weight: 600;
-      color: #93c5fd;
-      margin-bottom: 20px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      max-width: 100%;
-      line-height: 1.35;
-    }
-
-    .badge-icon {
-      width: 16px;
-      height: 16px;
-      color: #38bdf8;
-      display: inline-flex;
-      flex-shrink: 0;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.3rem);
+      font-size: clamp(2.15rem, 4.1vw, 3.35rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 18px;
+      line-height: 1.1;
+      margin-bottom: 16px;
       background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -292,32 +285,212 @@
     }
 
     .hero p.lead {
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
       color: var(--text-muted);
-      max-width: 880px;
-      margin: 0 auto 24px;
+      max-width: 540px;
+      margin: 0 0 24px;
       line-height: 1.55;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       width: 100%;
     }
 
-    .hero-footnote {
-      font-size: 0.92rem;
+    .hero-meta-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.86rem;
       color: var(--text-dim);
-      line-height: 1.5;
+      margin-bottom: 14px;
     }
 
-    .hero-footnote a { color: var(--accent); text-decoration: underline; }
-    .hero-footnote strong {
+    .hero-meta-links a,
+    .hero-meta-link-btn {
       color: var(--text-muted);
+      text-decoration: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .hero-meta-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hero-meta-links a:hover,
+    .hero-meta-link-btn:hover {
+      color: var(--accent);
+    }
+
+    .hero-meta-links strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-trust-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .hero-trust-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-trust-line svg {
+      width: 14px;
+      height: 14px;
+      color: var(--success);
+      flex-shrink: 0;
+    }
+
+    .hero-hardware {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .keep-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 960px;
+      margin: 18px auto 0;
+    }
+
+    .keep-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 16px;
+      background: rgba(18, 24, 38, 0.56);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .keep-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--success);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .keep-item strong {
+      color: var(--text);
+    }
+
+    .pro-free-note {
+      max-width: 860px;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+
+    .specs-drawer {
+      max-width: 820px;
+      margin: 20px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .specs-drawer summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .specs-drawer summary::-webkit-details-marker { display: none; }
+
+    .specs-drawer-body {
+      padding: 0 18px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .specs-drawer-body h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .specs-drawer-body ul {
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 20px 0 24px;
+        text-align: center;
+      }
+      .hero-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+      }
+      .hero p.lead {
+        margin: 0 auto 20px;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-meta-links,
+      .hero-trust-line {
+        justify-content: center;
+      }
+      .hero-meta-links .meta-sep {
+        display: none;
+      }
+      .hero-hardware {
+        padding: 20px 16px 16px;
+        border-radius: 18px;
+      }
+      .keep-strip,
+      .specs-drawer-body {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Showcase Card */
@@ -364,7 +537,7 @@
     }
 
     .showcase-visual { flex-direction: column; }
-    .mouse-wrap { position: relative; display: grid; width: 85%; max-width: 420px; transition: transform 0.3s ease; }
+    .mouse-wrap { position: relative; display: grid; width: 100%; max-width: 240px; transition: transform 0.3s ease; }
     .mouse-wrap picture, .mouse-wrap .mouse-img, .touch-layer { grid-area: 1 / 1; }
     .mouse-wrap .mouse-img { width: 100%; max-width: 100%; height: auto; transition: none; }
     .touch-layer { position: relative; pointer-events: none; }
@@ -522,18 +695,18 @@
     .tap-num { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
     .tap-title { font-size: 1.25rem; font-weight: 700; margin: 4px 0 6px; color: var(--text); -webkit-text-fill-color: var(--text); background: none; }
     .tap-use { font-size: 0.92rem; color: var(--text-muted); line-height: 1.45; }
-    .tap-free { position: absolute; top: 12px; right: 12px; }
+    .tap-card .tap-free { position: absolute; top: 12px; right: 12px; }
     .pro-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
     .pro-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
     .pro-list h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
     .pro-list p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
-    .pro-actions { margin-top: 28px; }
+    .pro-actions { margin-top: 28px; justify-content: center; }
     @media (max-width: 640px) {
       .taps { gap: 10px; }
       .tap-card { padding: 18px 8px 14px; border-radius: 14px; }
       .tap-title { font-size: 1.02rem; }
       .tap-use { font-size: 0.82rem; }
-      .tap-free { position: static; display: inline-block; margin-top: 8px; }
+      .tap-card .tap-free { position: static; display: inline-block; margin-top: 8px; }
       .pro-list { grid-template-columns: 1fr; }
     }
 
@@ -1162,6 +1335,10 @@
       font-size: 1.08rem;
       max-width: 620px;
       margin: 0 auto 28px;
+    }
+
+    .cta-banner .hero-actions {
+      justify-content: center;
     }
 
     /* Footer */
@@ -2227,7 +2404,7 @@
       <nav aria-label="Main Navigation">
         <ul class="nav-links">
           <li><a href="#demo">Demo</a></li>
-          <li><a href="#features">Features</a></li>
+          <li><a href="#pro-more">Features</a></li>
           <li><a href="#comparison">Compare</a></li>
           <li><a href="#screenshots">Preview</a></li>
           <li><a href="#pricing">Pricing</a></li>
@@ -2248,53 +2425,64 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="badge">
-          <span class="badge-icon">
-            <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg>
-          </span>
-          <span>v1.4.1 · macOS 12+ · Apple Silicon (M1–M4) · Free + 14-day Pro trial, no card</span>
+        <div class="hero-split">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">v1.4.1 · macOS 12+ · Apple Silicon (M1–M4) · Free + 14-day Pro trial</p>
+            <h1 id="hero-heading">Tap 1, 2 or 3 fingers<br>on your Magic Mouse.</h1>
+            <p class="lead">
+              Keep your physical click and native Spaces swipe. Add Free forever tap-to-click, right-click, and middle-click, then Pro gestures on top.
+            </p>
+            <div class="hero-actions">
+              <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Download free for Mac</span>
+              </a>
+              <a href="#demo" class="btn btn-secondary btn-lg">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Watch it work</span>
+              </a>
+            </div>
+            <div class="hero-meta-links">
+              <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=hero"><strong>Get Pro $4.99</strong> (LAUNCH until Dec 10<span id="launch-left"></span>)</a>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <button type="button" class="hero-meta-link-btn" id="send-to-mac-btn" aria-live="polite">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span id="send-to-mac-label">Send link to my Mac</span>
+              </button>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <a href="#faq">First open: allow once (not notarized)</a>
+            </div>
+            <div class="hero-trust-line" aria-label="Product guarantees">
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Works offline, no account</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Private by default</span>
+              <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day Pro trial, no card</span>
+            </div>
+          </div>
+
+          <div class="hero-hardware">
+            <div class="showcase-visual">
+              <div class="mouse-wrap">
+                <picture>
+                  <source srcset="assets/mouse.webp" type="image/webp">
+                  <img src="assets/mouse.png" alt="Apple Magic Mouse. Fingertip touches show a tap with 1, 2 and then 3 fingers." class="mouse-img" loading="eager" width="562" height="1032">
+                </picture>
+                <div class="touch-layer">
+                  <span class="touch-dot p1" style="left:34%;top:15%" aria-hidden="true"></span>
+                  <span class="touch-dot p2" style="left:40%;top:13%" aria-hidden="true"></span>
+                  <span class="touch-dot p2" style="left:60%;top:13%" aria-hidden="true"></span>
+                  <span class="touch-dot p3" style="left:30%;top:16%" aria-hidden="true"></span>
+                  <span class="touch-dot p3" style="left:50%;top:10%" aria-hidden="true"></span>
+                  <span class="touch-dot p3" style="left:70%;top:16%" aria-hidden="true"></span>
+                </div>
+              </div>
+              <p class="touch-caption" aria-live="off">
+                <span class="c1"><strong>1 finger:</strong> Click</span>
+                <span class="c2"><strong>2 fingers:</strong> Right-click</span>
+                <span class="c3"><strong>3 fingers:</strong> Middle-click</span>
+              </p>
+            </div>
+          </div>
         </div>
-        <h1 id="hero-heading">Tap 1, 2 or 3 fingers<br>on your Magic Mouse.</h1>
-        <p class="lead">
-          Click, right-click and middle-click with a tap. Free forever, in a menu bar app for Apple Silicon Macs. Then Pro adds more.
-        </p>
-        <div class="hero-actions">
-          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Download free for Mac</span>
-          </a>
-          <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=hero" class="btn btn-secondary btn-lg">
-            <span>Get Pro $4.99 (LAUNCH)</span>
-          </a>
-        </div>
-        <div class="hero-quick-links">
-          <a href="#demo" class="hero-quick-btn">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span>Watch it work</span>
-          </a>
-          <button type="button" class="hero-quick-btn" id="send-to-mac-btn" aria-live="polite">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-            <span id="send-to-mac-label">Send link to my Mac</span>
-          </button>
-        </div>
-        <p class="hero-footnote">
-          <strong>14-day full Pro trial</strong> included · Pro is a one-time $10 ($4.99 with code LAUNCH until Dec 10<span id="launch-left"></span>) · No subscription.
-          <br>Not notarized yet, so macOS asks you to allow it once. <a href="#faq">Steps in the FAQ</a>.
-        </p>
-        <ul class="trust-strip" aria-label="Product guarantees">
-          <li class="trust-pill">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span><strong>Works offline</strong> · no account</span>
-          </li>
-          <li class="trust-pill">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span><strong>Private by default</strong> · optional stats</span>
-          </li>
-          <li class="trust-pill">
-            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            <span><strong>14-day Pro trial</strong> · no card</span>
-          </li>
-        </ul>
 
         <ol class="taps" aria-label="Free tap gestures">
           <li class="tap-card">
@@ -2320,172 +2508,23 @@
           </li>
         </ol>
 
-        <!-- Showcase Card -->
-        <div class="showcase-card">
-          <div class="showcase-grid">
-            <div class="showcase-visual">
-              <div class="mouse-wrap">
-                <picture>
-                  <source srcset="assets/mouse.webp" type="image/webp">
-                  <img src="assets/mouse.png" alt="Apple Magic Mouse. Fingertip touches show a tap with 1, 2 and then 3 fingers." class="mouse-img" loading="eager" width="562" height="1032">
-                </picture>
-                <div class="touch-layer">
-                  <span class="touch-dot p1" style="left:34%;top:15%" aria-hidden="true"></span>
-                  <span class="touch-dot p2" style="left:40%;top:13%" aria-hidden="true"></span>
-                  <span class="touch-dot p2" style="left:60%;top:13%" aria-hidden="true"></span>
-                  <span class="touch-dot p3" style="left:30%;top:16%" aria-hidden="true"></span>
-                  <span class="touch-dot p3" style="left:50%;top:10%" aria-hidden="true"></span>
-                  <span class="touch-dot p3" style="left:70%;top:16%" aria-hidden="true"></span>
-                </div>
-              </div>
-              <p class="touch-caption" aria-live="off">
-                <span class="c1"><strong>1 finger:</strong> Click</span>
-                <span class="c2"><strong>2 fingers:</strong> Right-click</span>
-                <span class="c3"><strong>3 fingers:</strong> Middle-click</span>
-              </p>
-            </div>
-            <div class="showcase-info">
-              <div class="section-tag">Why Magical Touch</div>
-              <h3>Keep your click.<br>Add 1, 2 and 3 finger taps.</h3>
-              <p>
-                Magical Touch adds taps and gestures to the Magic Mouse glass top. Nothing is taken away.
-              </p>
-              <div class="pill-list">
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Your physical click still works.</strong> Press as you always did. Taps are an extra way to click.</span>
-                </div>
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Apple's two-finger swipe stays.</strong> Swiping between Spaces works as macOS built it.</span>
-                </div>
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Free taps now, Pro gestures after.</strong> Pro is free for 14 days, then a one-time license.</span>
-                </div>
-              </div>
-            </div>
+        <div class="keep-strip" aria-label="What stays native">
+          <div class="keep-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Your physical click still works.</strong> Press as you always did; taps are an extra way to click.</span>
+          </div>
+          <div class="keep-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Apple's two-finger swipe stays.</strong> Swiping between Spaces works as macOS built it.</span>
+          </div>
+          <div class="keep-item">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span><strong>Free taps forever, Pro after.</strong> 14-day full Pro trial included, then $4.99 LAUNCH ($10 regular).</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Then Pro adds more -->
-    <section class="section pro-more" id="pro-more" aria-labelledby="pro-more-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Pro</span>
-          <h2 class="section-title" id="pro-more-heading">Then Pro adds more.</h2>
-          <p class="section-desc">Try everything free for 14 days, then keep it with a one-time license.</p>
-        </div>
-        <ul class="pro-list">
-          <li><h3>Three-finger drag</h3><p>Rest three fingers and move to drag windows and select text.</p></li>
-          <li><h3>Window swipes</h3><p>Swipe up or down with three fingers to run a window action.</p></li>
-          <li><h3>3D orbit</h3><p>Orbit in Blender, Maya and Unity with a three-finger middle drag.</p></li>
-          <li><h3>Pinch to zoom &amp; rotate</h3><p>Pinch two fingers to zoom, twist them to rotate.</p></li>
-        </ul>
-        <div class="hero-actions pro-actions">
-          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
-          <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=pro_more" class="btn btn-secondary btn-lg"><span>Get Pro $4.99 (LAUNCH)</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Before -> After -> Impact Transformation -->
-    <section class="section" id="transformation" aria-labelledby="transformation-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Workflow Transformation</span>
-          <h2 class="section-title" id="transformation-heading">Before, after, and the impact</h2>
-          <p class="section-desc">Keep your physical click and native 2-finger Spaces swipe. Add Free taps and Pro gestures on top.</p>
-        </div>
-
-        <div class="transform-grid">
-          <!-- Before -->
-          <article class="transform-card" aria-labelledby="transform-before-title">
-            <div class="transform-stage">
-              <span class="transform-pill">Before</span>
-              <span class="transform-context">Default macOS</span>
-            </div>
-            <h3 id="transform-before-title">Physical click and Spaces swipe only</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
-                <span><strong>Stock input only:</strong> Physical click and Apple's native 2-finger Spaces swipe only.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                <span><strong>No taps:</strong> No 1-finger tap-to-click, 2-finger tap right-click, or 3-finger tap middle-click.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                <span><strong>No Pro gestures:</strong> No 3-finger drag, no 3-finger Up/Down window actions, and no pinch or rotate.</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- After -->
-          <article class="transform-card transform-card--after" aria-labelledby="transform-after-title">
-            <div class="transform-stage">
-              <span class="transform-pill">After</span>
-              <span class="transform-context">Magical Touch v1.4.1</span>
-            </div>
-            <h3 id="transform-after-title">Keep your click. Add taps and Pro gestures.</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Free forever:</strong> 1-finger tap-to-click, 2-finger tap right-click, 3-finger tap middle-click, and adjustable active surface boundaries.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Pro (14-day trial, $4.99 LAUNCH / $10 regular):</strong> 3-finger drag, CAD/3D middle-drag orbit, 3-finger Up/Down window swipes (8 actions + modifier secondary action), pinch &amp; rotate.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Physical click stays:</strong> Press normally anytime; Apple's native 2-finger Spaces swipe stays untouched.</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Impact -->
-          <article class="transform-card transform-card--impact" aria-labelledby="transform-impact-title">
-            <div class="transform-stage">
-              <span class="transform-pill">Impact</span>
-              <span class="transform-context">Daily workflow</span>
-            </div>
-            <h3 id="transform-impact-title">Taps, drag, and 1-swipe window control</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Trackpad-style taps:</strong> Tap 1, 2, or 3 fingers for click, right-click, and middle-click on browser tabs.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Drag without holding:</strong> Move windows, select text, and orbit CAD/3D viewports with 3-finger drag.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>1-swipe window control:</strong> Trigger 8 window actions up or down, plus modifier secondary actions, while keeping your physical click.</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section how-it-works" id="how" aria-labelledby="how-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="how-heading">Working in 3 steps</h2>
-        </div>
-        <ol class="how-steps">
-          <li><strong>1. Download</strong><span>Get the free DMG and drag Magical Touch to Applications.</span></li>
-          <li><strong>2. Allow it once</strong><span>It is not notarized yet, so macOS asks once. <a href="#faq">Steps in the FAQ</a>.</span></li>
-          <li><strong>3. Tap</strong><span>Tap the Magic Mouse glass. The 14-day Pro trial is included.</span></li>
-        </ol>
-      </div>
-    </section>
     <!-- Video Demo Section -->
     <section class="section section-video" id="demo" aria-labelledby="demo-heading">
       <div class="container">
@@ -2521,140 +2560,103 @@
       </div>
     </section>
 
-    <!-- Features Grid -->
-    <section class="section" id="features" aria-labelledby="features-heading">
+    <!-- Before -> After -> Impact Transformation -->
+    <section class="section" id="transformation" aria-labelledby="transformation-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-tag">Core Capabilities</span>
-          <h2 class="section-title" id="features-heading">Designed specifically for how you work on Mac</h2>
-          <p class="section-desc">Lives in your menu bar.</p>
+          <span class="section-tag">Workflow Transformation</span>
+          <h2 class="section-title" id="transformation-heading">Before, after, and the impact</h2>
+          <p class="section-desc">Keep your physical click and native 2-finger Spaces swipe. Add Free taps and Pro gestures on top.</p>
         </div>
 
-        <h3 class="features-group-title">Free <span>always on, no trial needed</span></h3>
-        <div class="features-grid">
-          <!-- Feature 1: Silent Tap -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+        <div class="transform-grid">
+          <article class="transform-card" aria-labelledby="transform-before-title">
+            <div class="transform-stage">
+              <span class="transform-pill">Before</span>
+              <span class="transform-context">Default macOS</span>
             </div>
-            <h4>Silent Tap-to-Click</h4>
-            <p>Tap gently on the glass surface for a left click. No press needed.</p>
-          </div>
+            <h3 id="transform-before-title">Physical click and Spaces swipe only</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                <span>Physical click and native 2-finger Spaces swipe only.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span>No tap-to-click, 2-finger tap right-click, or 3-finger tap middle-click.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <span>No 3-finger drag, Up/Down window swipes, or pinch/rotate.</span>
+              </li>
+            </ul>
+          </article>
 
-          <!-- Feature 2: Two-Finger Right Click -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11V6a2 2 0 014 0v5M13 11V4a2 2 0 014 0v7M8 15c0 3.3 2.7 6 6 6s6-2.7 6-6v-3c0-1.1-.9-2-2-2s-2 .9-2 2"/></svg>
+          <article class="transform-card transform-card--after" aria-labelledby="transform-after-title">
+            <div class="transform-stage">
+              <span class="transform-pill">After</span>
+              <span class="transform-context">Magical Touch v1.4.1</span>
             </div>
-            <h4>Two-Finger Right Click</h4>
-            <p>Right-click with a two-finger tap anywhere on the active glass area. Fast and consistent, no corner press needed.</p>
-          </div>
+            <h3 id="transform-after-title">Keep your click. Add taps and Pro gestures.</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Free forever:</strong> 1-finger tap, 2-finger right-click, 3-finger middle-click, and active surface bounds.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Pro (14-day trial, $4.99 LAUNCH / $10):</strong> 3-finger drag, CAD/3D middle-drag orbit, Up/Down window swipes (8 actions + modifier), pinch &amp; rotate.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span><strong>Physical click stays:</strong> Press anytime; Spaces swipe stays native.</span>
+              </li>
+            </ul>
+          </article>
 
-          <!-- Feature 3: Three-Finger Middle Click -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+          <article class="transform-card transform-card--impact" aria-labelledby="transform-impact-title">
+            <div class="transform-stage">
+              <span class="transform-pill">Impact</span>
+              <span class="transform-context">Daily workflow</span>
             </div>
-            <h4>Three-Finger Middle Click</h4>
-            <p>Three-finger tap simulates native Middle Click. Open links in background browser tabs and close tabs.</p>
-          </div>
+            <h3 id="transform-impact-title">Taps, drag, and 1-swipe window control</h3>
+            <ul class="transform-list">
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Trackpad-style taps for clicks, menus, and background browser tabs.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Drag windows, select text, and orbit 3D viewports without holding click.</span>
+              </li>
+              <li>
+                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>1-swipe window control while keeping your physical click.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <!-- Feature 4: Touch Sensitivity Tuning -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-            </div>
-            <h4>Touch Sensitivity Tuning</h4>
-            <p>Fine-tune Max Tap Duration, Max Tap Movement, Click Suppression Window, and Mouse Tracking Speed multiplier sliders.</p>
-          </div>
-
-          <!-- Feature 5: Active Surface Boundaries -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 0v12m8-12v12m-12-8h16m-16 4h16"/></svg>
-            </div>
-            <h4>Adjustable Active Boundaries</h4>
-            <p>Restrict the active multi-touch area from left, right, top, and bottom edges with an interactive visual bounding editor.</p>
-          </div>
-
-          <!-- Feature 6: Menu Bar & Background Controls -->
-          <div class="feature-card">
-            <span class="feature-badge badge-free">Free</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            </div>
-            <h4>Background & Menu Bar Control</h4>
-            <p>Launch at Login toggle, background service restart, and the option to hide the menu bar icon to run with no icon showing.</p>
-          </div>
-
-          <!-- Feature 7: Three-Finger Drag -->
-</div>
-
-        <h3 class="features-group-title features-group-pro">Pro <span>14-day trial, then one-time license</span></h3>
-        <div class="features-grid">
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9V5a2 2 0 014 0v4M12 9V3a2 2 0 014 0v6M16 9V5a2 2 0 014 0v4M7 14c0 3.9 3.1 7 7 7s7-3.1 7-7v-3M5 11l-3 3m0 0l3 3m-3-3h8"/></svg>
-            </div>
-            <h4>Three-Finger Drag</h4>
-            <p>MacBook trackpad users' favorite gesture on the Magic Mouse. Drag windows and select text with three fingers.</p>
-          </div>
-
-          <!-- Feature 8: CAD / 3D Orbit Mode -->
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            </div>
-            <h4>CAD & 3D Viewport Orbit</h4>
-            <p>Routes three-finger drag to Button 2 (Middle Drag) for smooth 1-handed 3D camera orbit in Blender, Maya, and Unity without breaking left-click selection.</p>
-          </div>
-
-          <!-- Feature 9: Window Management Swipes -->
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
-            </div>
-            <h4>3-Finger Window Swipes</h4>
-            <p>Configurable vertical swipe gestures: Mission Control, App Windows Exposé, Show Desktop, Fill / Maximize, Full Screen, Minimize, and Split Snap.</p>
-          </div>
-
-          <!-- Feature 10: Modifier-Key Alternate Swipes -->
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-            </div>
-            <h4>Modifier-Key Alternate Swipes</h4>
-            <p>Hold Option (⌥), Command (⌘), Control (⌃), or Shift (⇧) while swiping up or down with 3 fingers to trigger two additional alternate window actions.</p>
-          </div>
-
-          <!-- Feature 11: Pinch Zoom & Rotate -->
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-            </div>
-            <h4>Pinch to Zoom & Rotate</h4>
-            <p>Pinch two fingers in or out to zoom, or twist them to rotate.</p>
-          </div>
-
-          <!-- Feature 12: License & Trial Management -->
-          <div class="feature-card">
-            <span class="feature-badge badge-pro">Pro Feature</span>
-            <div class="feature-icon-wrap" aria-hidden="true">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <h4>In-App License & Trial Hub</h4>
-            <p>Built-in 14-day Pro trial tracking, in-app license activation, and license deactivation in the app.</p>
-          </div>
+    <!-- Then Pro adds more -->
+    <section class="section pro-more" id="pro-more" aria-labelledby="pro-more-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Pro</span>
+          <h2 class="section-title" id="pro-more-heading">Then Pro adds more.</h2>
+          <p class="section-desc">Try everything free for 14 days, then keep it with a one-time $4.99 LAUNCH license ($10 after Dec 10).</p>
+        </div>
+        <ul class="pro-list">
+          <li><h3>Three-finger drag</h3><p>Rest three fingers and move to drag windows and select text without holding click.</p></li>
+          <li><h3>3-finger Up/Down window swipes</h3><p>Swipe up or down across 8 window actions, plus Option/Cmd/Ctrl/Shift secondary actions.</p></li>
+          <li><h3>CAD &amp; 3D orbit</h3><p>Routes three-finger drag to middle-drag in Blender, Maya, and Unity for one-handed viewport orbit.</p></li>
+          <li><h3>Pinch to zoom &amp; rotate</h3><p>Pinch two fingers to zoom or twist to rotate in apps that support trackpad gestures.</p></li>
+        </ul>
+        <p class="pro-free-note">Also included Free forever: 4 sensitivity/timing sliders, visual active-area editor, Launch at Login, and hide menu bar icon.</p>
+        <div class="hero-actions pro-actions">
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
+          <a href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=landing&utm_medium=button&utm_campaign=pro_more" class="btn btn-secondary btn-lg"><span>Get Pro $4.99 (LAUNCH)</span></a>
         </div>
       </div>
     </section>
@@ -2670,9 +2672,9 @@
         <!-- Interactive Tier Filter Tabs -->
         <div class="comp-filter-wrap">
           <div class="comp-filter-tabs" role="tablist" aria-label="Feature Tier Filter">
-            <button type="button" class="comp-filter-btn active" data-tier="all" onclick="setCompFilter('all', this)">All Capabilities (11)</button>
-            <button type="button" class="comp-filter-btn" data-tier="free" onclick="setCompFilter('free', this)">Free Forever (6)</button>
-            <button type="button" class="comp-filter-btn" data-tier="pro" onclick="setCompFilter('pro', this)">Pro Tier (5)</button>
+            <button type="button" class="comp-filter-btn active" data-tier="all" onclick="setCompFilter('all', this)">All Gestures (8)</button>
+            <button type="button" class="comp-filter-btn" data-tier="free" onclick="setCompFilter('free', this)">Free Forever (4)</button>
+            <button type="button" class="comp-filter-btn" data-tier="pro" onclick="setCompFilter('pro', this)">Pro Tier (4)</button>
           </div>
         </div>
 </div>
@@ -2696,86 +2698,59 @@
                   <th colspan="4" scope="colgroup">
                     <div class="comp-section-inner">
                       <span class="comp-sec-pill pill-free">Free Forever</span>
-                      <span class="comp-sec-title-text">Core Gestures &amp; Calibration (6 Capabilities · $0 Forever)</span>
+                      <span class="comp-sec-title-text">1, 2 &amp; 3 Finger Taps + Native Spaces ($0 Forever)</span>
                     </div>
                   </th>
                 </tr>
 <tr class="tier-row tier-free">
                   <th scope="row">
-                    <strong>Silent Tap-to-Click</strong>
+                    <strong>Silent Tap-to-Click (1-Finger Tap)</strong>
                     <span class="row-subtext">Tap lightly, no press needed</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes</span></td>
-                  <td class="center"><span class="tag-no">Mechanical click only</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes</strong></span></td>
+                  <td class="center"><span class="tag-no">Physical click only</span></td>
+                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Free)</strong></span></td>
                 </tr>
 <tr class="tier-row tier-free">
                   <th scope="row">
-                    <strong>Two-Finger Right Click</strong>
-                    <span class="row-subtext">Context menu anywhere on top surface without corner clicking</span>
+                    <strong>Two-Finger Right Click (2-Finger Tap)</strong>
+                    <span class="row-subtext">Context menu anywhere on the active glass area</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes</span></td>
                   <td class="center"><span class="tag-no">Corner press only</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes</strong></span></td>
+                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Free)</strong></span></td>
                 </tr>
 <tr class="tier-row tier-free">
                   <th scope="row">
                     <strong>Three-Finger Middle Click (3-Finger Tap)</strong>
-                    <span class="row-subtext">Open links in background tabs & close tabs</span>
+                    <span class="row-subtext">Open links in background tabs &amp; close tabs</span>
                   </th>
                   <td class="center"><span class="tag-no">Requires modifier keys</span></td>
                   <td class="center"><span class="tag-no">Not supported</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes</strong></span></td>
+                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Free)</strong></span></td>
                 </tr>
 <tr class="tier-row tier-free">
                   <th scope="row">
-                    <strong>Touch Sensitivity & Timing (4 Sliders)</strong>
-                    <span class="row-subtext">Tune tap duration, drag threshold, and touch area to your hand</span>
-                  </th>
-                  <td class="center"><span class="tag-no">Standard sliders only</span></td>
-                  <td class="center"><span class="tag-no">None</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (4 Sliders)</strong></span></td>
-                </tr>
-<tr class="tier-row tier-free">
-                  <th scope="row">
-                    <strong>Adjustable Active Surface Boundaries</strong>
-                    <span class="row-subtext">Interactive visual editor to choose which part of the mouse surface is active</span>
-                  </th>
-                  <td class="center"><span class="tag-no">Entire surface fixed</span></td>
-                  <td class="center"><span class="tag-no">Fixed area</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Area Editor)</strong></span></td>
-                </tr>
-<tr class="tier-row tier-free">
-                  <th scope="row">
-                    <strong>Hide Menu Bar Icon & Launch at Login</strong>
-                    <span class="row-subtext">Starts in the background at login and lives in the menu bar</span>
-                  </th>
-                  <td class="center"><span class="tag-no">N/A</span></td>
-                  <td class="center"><span class="tag-no">N/A</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes</strong></span></td>
-                </tr>
-<tr class="tier-row tier-free">
-                  <th scope="row">
-                    <strong>Two-Finger Spaces Navigation</strong>
-                    <span class="row-subtext">Native Apple horizontal desktop swipe stays as Apple built it</span>
+                    <strong>Two-Finger Spaces Swipe</strong>
+                    <span class="row-subtext">Native Apple horizontal desktop swipe stays untouched</span>
                   </th>
                   <td class="center"><span class="tag-no">Not used on trackpad</span></td>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes (Native)</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (native)</strong></span></td>
+                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Native)</strong></span></td>
                 </tr>
                 <!-- Group 2: Pro Tier -->
                 <tr class="comp-section-row comp-sec-pro">
                   <th colspan="4" scope="colgroup">
                     <div class="comp-section-inner">
                       <span class="comp-sec-pill pill-pro">Pro Tier</span>
-                      <span class="comp-sec-title-text">Power Workflows (14-Day Free Trial · $4.99 One-Time)</span>
+                      <span class="comp-sec-title-text">Power Workflows (14-Day Free Trial · $4.99 LAUNCH / $10 One-Time)</span>
                     </div>
                   </th>
                 </tr>
 <tr class="tier-row tier-pro">
                   <th scope="row">
-                    <strong>Three-Finger Drag (Standard Mode)</strong>
-                    <span class="row-subtext">Fluid macOS window and file moving without holding click</span>
+                    <strong>Three-Finger Drag</strong>
+                    <span class="row-subtext">Move windows and select text without holding click</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes (Accessibility)</span></td>
                   <td class="center"><span class="tag-no">Not supported</span></td>
@@ -2783,35 +2758,26 @@
                 </tr>
 <tr class="tier-row tier-pro">
                   <th scope="row">
-                    <strong>CAD & 3D Viewport Orbit (Middle Drag)</strong>
-                    <span class="row-subtext">CAD/3D orbit via middle drag (Blender, Maya, Unity)</span>
+                    <strong>CAD &amp; 3D Viewport Orbit (Middle Drag)</strong>
+                    <span class="row-subtext">Blender, Maya, and Unity single-handed orbit</span>
                   </th>
-                  <td class="center"><span class="tag-no">Awkward modifier hold</span></td>
+                  <td class="center"><span class="tag-no">Modifier hold</span></td>
                   <td class="center"><span class="tag-no">Not supported</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Pro, 1-Handed Orbit)</strong></span></td>
+                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Pro)</strong></span></td>
                 </tr>
 <tr class="tier-row tier-pro">
                   <th scope="row">
-                    <strong>Three-Finger Window Management Swipes</strong>
-                    <span class="row-subtext">8 actions: Fill, Halves, Mission Control, Show Desktop, Exposé</span>
+                    <strong>3-Finger Up/Down Window Swipes + Modifier</strong>
+                    <span class="row-subtext">8 actions (Fill, Split, Mission Control, Desktop, Exposé) + ⌥/⌘/⌃/⇧ secondary</span>
                   </th>
-                  <td class="center"><span class="tag-no">No direct vertical swipe</span></td>
+                  <td class="center"><span class="tag-no">No vertical swipe</span></td>
                   <td class="center"><span class="tag-no">Not supported</span></td>
                   <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Pro, 8 Actions)</strong></span></td>
                 </tr>
 <tr class="tier-row tier-pro">
                   <th scope="row">
-                    <strong>Modifier-Key Alternate Swipes</strong>
-                    <span class="row-subtext">Hold ⌥ / ⌘ / ⌃ / ⇧ to trigger secondary window shortcuts</span>
-                  </th>
-                  <td class="center"><span class="tag-no">No</span></td>
-                  <td class="center"><span class="tag-no">Not supported</span></td>
-                  <td class="center highlight"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> <strong>Yes (Pro, ⌥/⌘/⌃/⇧)</strong></span></td>
-                </tr>
-<tr class="tier-row tier-pro">
-                  <th scope="row">
-                    <strong>Pinch to Zoom & Two-Finger Rotate</strong>
-                    <span class="row-subtext">Natural trackpad gestures ported directly to Magic Mouse</span>
+                    <strong>Pinch to Zoom &amp; Two-Finger Rotate</strong>
+                    <span class="row-subtext">In macOS apps that support trackpad pinch/rotate</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes</span></td>
                   <td class="center"><span class="tag-no">Not supported</span></td>
@@ -2827,23 +2793,21 @@
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </div>
               <div class="native-callout-content">
-                <strong>macOS Gestures Stay Native:</strong> Apple's built-in two-finger horizontal swipe between Spaces remains active on Magic Mouse. Magical Touch leaves all native macOS gestures untouched.
+                <strong>macOS Gestures Stay Native:</strong> Apple's built-in two-finger horizontal swipe between Spaces stays as Apple built it.
               </div>
             </div>
         </div>
 
         <!-- Mobile Stacked Comparison Cards -->
-        
-                <div class="comparison-mobile" aria-label="Mobile Feature Comparison">
-          <!-- Accordion 1: Free Forever (6) -->
-          <details class="comp-accordion comp-sec-free">
+        <div class="comparison-mobile" aria-label="Mobile Feature Comparison">
+          <details class="comp-accordion comp-sec-free" open>
             <summary class="comp-accordion-summary">
               <div class="comp-summary-left">
                 <span class="comp-sec-pill pill-free">Free Forever</span>
-                <span class="comp-summary-title">Core Features (6)</span>
+                <span class="comp-summary-title">Core Taps &amp; Spaces (4)</span>
               </div>
               <div class="comp-summary-right">
-                <span class="accordion-hint">Tap to expand</span>
+                <span class="accordion-hint">Tap to toggle</span>
                 <svg class="accordion-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </div>
             </summary>
@@ -2851,89 +2815,55 @@
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
                   <span class="comp-item-name">Silent Tap-to-Click</span>
-                  <span class="comp-item-val highlight">✓ Yes</span>
+                  <span class="comp-item-val highlight">✓ Free</span>
                 </summary>
                 <div class="comp-item-details">
                   <p class="comp-item-desc">Tap lightly, no press needed.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Yes</span></div>
-                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Mechanical only</span></div>
+                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Physical click only</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
                 </div>
               </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
                   <span class="comp-item-name">Two-Finger Right Click</span>
-                  <span class="comp-item-val highlight">✓ Yes</span>
+                  <span class="comp-item-val highlight">✓ Free</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Context menu anywhere on top surface without corner clicking.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Yes</span></div>
+                  <p class="comp-item-desc">Context menu anywhere on the active glass area.</p>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Corner press only</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
                 </div>
               </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
                   <span class="comp-item-name">Three-Finger Middle Click</span>
-                  <span class="comp-item-val highlight">✓ Yes</span>
+                  <span class="comp-item-val highlight">✓ Free</span>
                 </summary>
                 <div class="comp-item-details">
                   <p class="comp-item-desc">Open links in background tabs &amp; close tabs.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">Needs modifiers</span></div>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
                 </div>
               </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
-                  <span class="comp-item-name">Touch Sensitivity (4 Sliders)</span>
-                  <span class="comp-item-val highlight">✓ 4 Sliders</span>
+                  <span class="comp-item-name">Two-Finger Spaces Swipe</span>
+                  <span class="comp-item-val highlight">✓ Native</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Tune tap duration, drag threshold, and touch area to your hand.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">Standard sliders</span></div>
-                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">None</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ 4 Sliders (Free)</span></div>
-                </div>
-              </details>
-
-              <details class="comp-item-accordion">
-                <summary class="comp-item-summary">
-                  <span class="comp-item-name">Active Surface Boundaries</span>
-                  <span class="comp-item-val highlight">✓ Area Editor</span>
-                </summary>
-                <div class="comp-item-details">
-                  <p class="comp-item-desc">Interactive visual editor to choose which part of the mouse surface is active.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">Fixed surface</span></div>
-                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Fixed area</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Area Editor (Free)</span></div>
-                </div>
-              </details>
-
-              <details class="comp-item-accordion">
-                <summary class="comp-item-summary">
-                  <span class="comp-item-name">Hide Menu Bar &amp; Login</span>
-                  <span class="comp-item-val highlight">✓ Yes</span>
-                </summary>
-                <div class="comp-item-details">
-                  <p class="comp-item-desc">Starts in the background at login and lives in the menu bar.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">N/A</span></div>
-                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">N/A</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
+                  <p class="comp-item-desc">Apple's built-in horizontal Spaces swipe stays native.</p>
+                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val">✓ Native</span></div>
+                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Native</span></div>
                 </div>
               </details>
             </div>
           </details>
 
-          <!-- Accordion 2: Pro Tier (5) -->
           <details class="comp-accordion comp-sec-pro">
             <summary class="comp-accordion-summary">
               <div class="comp-summary-left">
                 <span class="comp-sec-pill pill-pro">Pro Tier</span>
-                <span class="comp-summary-title">Pro Power Features (5)</span>
+                <span class="comp-summary-title">Pro Power Gestures (4)</span>
               </div>
               <div class="comp-summary-right">
                 <span class="accordion-hint">Tap to expand</span>
@@ -2947,60 +2877,40 @@
                   <span class="comp-item-val highlight">✓ Pro</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Fluid macOS window and file moving without holding click.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Accessibility</span></div>
+                  <p class="comp-item-desc">Move windows and select text without holding click.</p>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Pro)</span></div>
                 </div>
               </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
                   <span class="comp-item-name">CAD &amp; 3D Orbit (Middle Drag)</span>
-                  <span class="comp-item-val highlight">✓ 1-Handed Orbit</span>
+                  <span class="comp-item-val highlight">✓ Pro</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">CAD/3D orbit via middle drag (Blender, Maya, Unity).</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">Awkward modifier</span></div>
+                  <p class="comp-item-desc">Blender, Maya, and Unity single-handed middle-drag orbit.</p>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ 1-Handed Orbit (Pro)</span></div>
+                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Pro)</span></div>
                 </div>
               </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
-                  <span class="comp-item-name">Window Management Swipes</span>
+                  <span class="comp-item-name">3-Finger Up/Down Window Swipes</span>
                   <span class="comp-item-val highlight">✓ 8 Actions</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">8 actions: Fill, Halves, Mission Control, Show Desktop, Exposé.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Default gestures</span></div>
+                  <p class="comp-item-desc">8 window actions + ⌥/⌘/⌃/⇧ secondary actions.</p>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ 8 Actions (Pro)</span></div>
+                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Pro)</span></div>
                 </div>
               </details>
-
-              <details class="comp-item-accordion">
-                <summary class="comp-item-summary">
-                  <span class="comp-item-name">Modifier-Key Alternate Swipes</span>
-                  <span class="comp-item-val highlight">✓ ⌥/⌘/⌃/⇧</span>
-                </summary>
-                <div class="comp-item-details">
-                  <p class="comp-item-desc">Hold ⌥ / ⌘ / ⌃ / ⇧ to trigger secondary window shortcuts.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val tag-no">Not supported</span></div>
-                  <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
-                  <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (⌥/⌘/⌃/⇧)</span></div>
-                </div>
-              </details>
-
               <details class="comp-item-accordion">
                 <summary class="comp-item-summary">
                   <span class="comp-item-name">Pinch to Zoom &amp; Rotate</span>
                   <span class="comp-item-val highlight">✓ Pro</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Natural trackpad gestures ported directly to Magic Mouse.</p>
-                  <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Yes</span></div>
+                  <p class="comp-item-desc">In macOS apps that support trackpad pinch and rotate.</p>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Not supported</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Pro)</span></div>
                 </div>
@@ -3008,16 +2918,42 @@
             </div>
           </details>
 
-          <!-- Stays Native Callout on Mobile -->
           <div class="native-callout" role="note">
             <div class="native-callout-icon" aria-hidden="true">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
             <div class="native-callout-content">
-              <strong>macOS Gestures Stay Native:</strong> Apple's two-finger Spaces swipe left/right remains active on Magic Mouse. Apple's own two-finger Spaces swipe stays as Apple built it.
+              <strong>macOS Gestures Stay Native:</strong> Apple's built-in two-finger horizontal swipe between Spaces stays as Apple built it.
             </div>
           </div>
         </div>
+
+        <details class="specs-drawer">
+          <summary>
+            <span>Full Build 103 (v1.4.1) Free &amp; Pro spec list</span>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="specs-drawer-body">
+            <div>
+              <h4>Free forever controls</h4>
+              <ul>
+                <li>1-finger tap-to-click, 2-finger tap right-click, 3-finger tap middle-click</li>
+                <li>4 sensitivity sliders (tap duration, movement, suppression, tracking speed)</li>
+                <li>Visual active surface boundary editor (left, right, top, bottom)</li>
+                <li>Launch at Login, hide menu bar icon, optional anonymous usage stats toggle</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Pro controls (14-day trial)</h4>
+              <ul>
+                <li>3-finger drag (window move, text select) + CAD/3D middle-drag orbit</li>
+                <li>3-finger Up/Down window swipes (8 configurable actions)</li>
+                <li>Modifier secondary swipe actions (Option, Command, Control, or Shift)</li>
+                <li>Pinch to zoom, two-finger rotate, and in-app license activation</li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -3078,6 +3014,20 @@
               </picture>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Working in 3 steps -->
+    <section class="section how-it-works" id="how" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="how-heading">Working in 3 steps</h2>
+        </div>
+        <ol class="how-steps">
+          <li><strong>1. Download</strong><span>Get the free DMG and drag Magical Touch to Applications.</span></li>
+          <li><strong>2. Allow it once</strong><span>It is not notarized yet, so macOS asks once. <a href="#faq">Steps in the FAQ</a>.</span></li>
+          <li><strong>3. Tap</strong><span>Tap the Magic Mouse glass. The 14-day Pro trial is included.</span></li>
+        </ol>
       </div>
     </section>
 
@@ -3227,7 +3177,7 @@
               <svg class="faq-chevron" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-content">
-              <p>Not at all! macOS native two-finger horizontal swipe left and right for Spaces navigation remains functional and responsive. Magical Touch only handles the missing gestures Apple omitted.</p>
+              <p>Not at all. macOS native two-finger horizontal swipe left and right for Spaces navigation stays functional. Magical Touch adds the missing taps and gestures without touching Apple's Spaces swipe.</p>
             </div>
           </details>
 
