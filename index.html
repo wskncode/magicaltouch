@@ -368,10 +368,11 @@
     .mouse-wrap .mouse-img { max-width: 100%; transition: none; }
     .showcase-visual:hover .mouse-wrap { transform: scale(1.02); }
     .touch-dot {
-      position: absolute; width: 16%; aspect-ratio: 0.82; border-radius: 50% 50% 46% 46% / 52% 52% 48% 48%;
+      position: absolute; width: 9.5%; aspect-ratio: 1; border-radius: 50%;
       transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(0.9); opacity: 0; pointer-events: none;
-      background: radial-gradient(ellipse at 50% 45%, rgba(37,99,235,0.55) 0%, rgba(56,189,248,0.38) 55%, rgba(56,189,248,0) 100%);
-      filter: blur(1px);
+      background: radial-gradient(circle, rgba(56,189,248,0.8) 0%, rgba(37,99,235,0.6) 75%);
+      border: 2px solid rgba(29,78,216,0.95);
+      box-shadow: 0 0 0 7px rgba(37,99,235,0.22), 0 4px 14px rgba(15,23,42,0.35);
       animation: touchcycle 9s ease-in-out infinite;
     }
     .touch-dot.p2 { animation-delay: 3s; }
@@ -2024,12 +2025,12 @@
                   <source srcset="assets/mouse.webp" type="image/webp">
                   <img src="assets/mouse.png" alt="Apple Magic Mouse. Fingertip touches show a tap with 1, 2 and then 3 fingers." class="mouse-img" loading="eager" width="562" height="1032">
                 </picture>
-                <span class="touch-dot p1" style="left:31%;top:29%;--r:-5deg" aria-hidden="true"></span>
-                <span class="touch-dot p2" style="left:31%;top:29%;--r:-5deg" aria-hidden="true"></span>
-                <span class="touch-dot p2" style="left:51%;top:23%;--r:0deg" aria-hidden="true"></span>
-                <span class="touch-dot p3" style="left:31%;top:29%;--r:-5deg" aria-hidden="true"></span>
-                <span class="touch-dot p3" style="left:51%;top:23%;--r:0deg" aria-hidden="true"></span>
-                <span class="touch-dot p3" style="left:71%;top:28%;--r:5deg" aria-hidden="true"></span>
+                <span class="touch-dot p1" style="left:31%;top:24%;--r:-5deg" aria-hidden="true"></span>
+                <span class="touch-dot p2" style="left:31%;top:24%;--r:-5deg" aria-hidden="true"></span>
+                <span class="touch-dot p2" style="left:51%;top:18%;--r:0deg" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:31%;top:24%;--r:-5deg" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:51%;top:18%;--r:0deg" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:71%;top:23%;--r:5deg" aria-hidden="true"></span>
               </div>
               <p class="touch-caption" aria-live="off">
                 <span class="c1"><strong>1 finger:</strong> Click</span>
