@@ -363,8 +363,39 @@
       display: block;
     }
 
-    .showcase-visual:hover .mouse-img {
-      transform: scale(1.03);
+    .showcase-visual { flex-direction: column; }
+    .mouse-wrap { position: relative; display: inline-block; max-width: 85%; transition: transform 0.3s ease; }
+    .mouse-wrap .mouse-img { max-width: 100%; transition: none; }
+    .showcase-visual:hover .mouse-wrap { transform: scale(1.02); }
+    .touch-dot {
+      position: absolute; width: 9.5%; aspect-ratio: 1; border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0.6); opacity: 0; pointer-events: none;
+      background: radial-gradient(circle, rgba(56,189,248,0.8) 0%, rgba(37,99,235,0.6) 75%);
+      border: 2px solid rgba(29,78,216,0.95);
+      box-shadow: 0 0 0 7px rgba(37,99,235,0.22), 0 4px 14px rgba(15,23,42,0.35);
+      animation: touchcycle 9s ease-in-out infinite;
+    }
+    .touch-dot.p2 { animation-delay: 3s; }
+    .touch-dot.p3 { animation-delay: 6s; }
+    .touch-caption { position: relative; height: 2.4em; width: 100%; margin-top: 18px; text-align: center; font-size: 1.05rem; color: var(--text-muted); }
+    .touch-caption span { position: absolute; left: 0; right: 0; opacity: 0; animation: capcycle 9s ease-in-out infinite; }
+    .touch-caption strong { color: var(--text); }
+    .touch-caption .c2 { animation-delay: 3s; }
+    .touch-caption .c3 { animation-delay: 6s; }
+    @keyframes touchcycle {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+      4% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      9% { transform: translate(-50%, -50%) scale(0.86); }
+      14% { transform: translate(-50%, -50%) scale(1); }
+      30% { opacity: 1; }
+      33%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    }
+    @keyframes capcycle { 0% { opacity: 0; } 4% { opacity: 1; } 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .touch-dot { animation: none; }
+      .touch-dot.p3 { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .touch-caption { height: auto; }
+      .touch-caption span { position: static; display: block; opacity: 1; animation: none; }
     }
 
     .gesture-indicator {
@@ -1989,34 +2020,23 @@
         <div class="showcase-card">
           <div class="showcase-grid">
             <div class="showcase-visual">
-              <picture>
-                <source srcset="assets/mouse.webp" type="image/webp">
-                <img src="assets/mouse.png" alt="Apple Magic Mouse with Magical Touch gestures" class="mouse-img" loading="eager" width="562" height="1032">
-              </picture>
-              <div class="gesture-indicator gi-top">
-                <span class="gi-icon" aria-hidden="true">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0-1.1.9-2 2-2s2 .9 2 2v4c0 3.3-2.7 6-6 6s-6-2.7-6-6v-3c0-1.1.9-2 2-2s2 .9 2 2v2M12 11V5a2 2 0 014 0v6"/></svg>
-                </span>
-                <span><strong>1 finger:</strong> Click</span>
+              <div class="mouse-wrap">
+                <picture>
+                  <source srcset="assets/mouse.webp" type="image/webp">
+                  <img src="assets/mouse.png" alt="Apple Magic Mouse. Fingertip dots show a tap with 1, 2 and then 3 fingers." class="mouse-img" loading="eager" width="562" height="1032">
+                </picture>
+                <span class="touch-dot p1" style="left:50%;top:22%" aria-hidden="true"></span>
+                <span class="touch-dot p2" style="left:41%;top:24%" aria-hidden="true"></span>
+                <span class="touch-dot p2" style="left:59%;top:24%" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:31%;top:29%" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:50%;top:22%" aria-hidden="true"></span>
+                <span class="touch-dot p3" style="left:69%;top:29%" aria-hidden="true"></span>
               </div>
-              <div class="gesture-indicator gi-middle">
-                <span class="gi-icon" aria-hidden="true">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11V6a2 2 0 014 0v5M13 11V4a2 2 0 014 0v7M8 15c0 3.3 2.7 6 6 6s6-2.7 6-6v-3c0-1.1-.9-2-2-2s-2 .9-2 2"/></svg>
-                </span>
-                <span><strong>2 fingers:</strong> Right-click</span>
-              </div>
-              <div class="gesture-indicator gi-three">
-                <span class="gi-icon" aria-hidden="true">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9V5a2 2 0 014 0v4M12 9V3a2 2 0 014 0v6M16 9V5a2 2 0 014 0v4M7 14c0 3.9 3.1 7 7 7s7-3.1 7-7v-3"/></svg>
-                </span>
-                <span><strong>3 fingers:</strong> Middle-click</span>
-              </div>
-              <div class="gesture-indicator gi-bottom gi-pro">
-                <span class="gi-icon" aria-hidden="true">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9V5a2 2 0 014 0v4M12 9V3a2 2 0 014 0v6M16 9V5a2 2 0 014 0v4M7 14c0 3.9 3.1 7 7 7s7-3.1 7-7v-3"/></svg>
-                </span>
-                <span><strong>Pro:</strong> drag, swipes, zoom</span>
-              </div>
+              <p class="touch-caption" aria-live="off">
+                <span class="c1"><strong>1 finger:</strong> Click</span>
+                <span class="c2"><strong>2 fingers:</strong> Right-click</span>
+                <span class="c3"><strong>3 fingers:</strong> Middle-click</span>
+              </p>
             </div>
             <div class="showcase-info">
               <div class="section-tag">Why Magical Touch</div>
