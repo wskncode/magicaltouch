@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse</title>
-  <meta name="description" content="Trackpad gestures for Apple Magic Mouse on macOS. Silent tap-to-click, 2-finger right-click, 3-finger middle click, 3-finger drag, CAD 3D orbit, and window swipes. Free tap, right-click, and middle click forever.">
+  <meta name="description" content="1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.">
   <link rel="icon" type="image/png" href="assets/icon.png">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse">
-  <meta property="og:description" content="Trackpad gestures for Apple Magic Mouse on macOS. Silent tap-to-click, 2-finger right-click, 3-finger middle click, 3-finger drag, CAD 3D orbit, and window swipes. Free tap, right-click, and middle click forever.">
+  <meta property="og:description" content="1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.">
   <meta property="og:image" content="https://wskncode.github.io/magicaltouch/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -394,7 +394,8 @@
 
     .gi-top { top: 8%; right: 4%; animation-delay: 0s; }
     .gi-middle { bottom: 35%; left: -2%; animation-delay: 1.5s; }
-    .gi-bottom { bottom: 6%; right: 8%; animation-delay: 3s; }
+    .gi-three { bottom: 24%; right: 1%; animation-delay: 3s; }
+    .gi-bottom { bottom: 6%; right: 8%; animation-delay: 4.5s; }
 
     @keyframes float {
       0%, 100% { transform: translateY(0); }
@@ -1965,7 +1966,7 @@
             <svg class="tap-mouse" width="46" height="78" viewBox="0 0 46 78" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="43" height="75" rx="21.5" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><circle cx="23" cy="26" r="5.5" fill="currentColor"/></svg>
             <div class="tap-num">1 finger</div>
             <h2 class="tap-title">Click</h2>
-            <p class="tap-use">Tap instead of pressing.</p>
+            <p class="tap-use">Tap, no press needed.</p>
             <span class="feature-badge badge-free tap-free">Free</span>
           </li>
           <li class="tap-card">
@@ -1996,51 +1997,45 @@
                 <span class="gi-icon" aria-hidden="true">
                   <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0-1.1.9-2 2-2s2 .9 2 2v4c0 3.3-2.7 6-6 6s-6-2.7-6-6v-3c0-1.1.9-2 2-2s2 .9 2 2v2M12 11V5a2 2 0 014 0v6"/></svg>
                 </span>
-                <span><strong>1-Finger Tap:</strong> Silent Click</span>
+                <span><strong>1 finger:</strong> Click</span>
               </div>
               <div class="gesture-indicator gi-middle">
                 <span class="gi-icon" aria-hidden="true">
                   <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11V6a2 2 0 014 0v5M13 11V4a2 2 0 014 0v7M8 15c0 3.3 2.7 6 6 6s6-2.7 6-6v-3c0-1.1-.9-2-2-2s-2 .9-2 2"/></svg>
                 </span>
-                <span><strong>2-Finger Tap:</strong> Right Click</span>
+                <span><strong>2 fingers:</strong> Right-click</span>
               </div>
-              <div class="gesture-indicator gi-bottom">
+              <div class="gesture-indicator gi-three">
                 <span class="gi-icon" aria-hidden="true">
                   <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9V5a2 2 0 014 0v4M12 9V3a2 2 0 014 0v6M16 9V5a2 2 0 014 0v4M7 14c0 3.9 3.1 7 7 7s7-3.1 7-7v-3"/></svg>
                 </span>
-                <span><strong>3-Finger Drag:</strong> Trackpad Mode</span>
+                <span><strong>3 fingers:</strong> Middle-click</span>
+              </div>
+              <div class="gesture-indicator gi-bottom gi-pro">
+                <span class="gi-icon" aria-hidden="true">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9V5a2 2 0 014 0v4M12 9V3a2 2 0 014 0v6M16 9V5a2 2 0 014 0v4M7 14c0 3.9 3.1 7 7 7s7-3.1 7-7v-3"/></svg>
+                </span>
+                <span><strong>Pro:</strong> drag, swipes, zoom</span>
               </div>
             </div>
             <div class="showcase-info">
               <div class="section-tag">Why Magical Touch</div>
-              <h3>Keep the sleek hardware.<br>Ditch the stiff mechanical click.</h3>
+              <h3>Keep your click.<br>Add 1, 2 and 3 finger taps.</h3>
               <p>
-                The Magic Mouse already has a multi-touch glass top. Magical Touch uses it for taps and gestures, so you do not have to press the mechanical click.
+                Magical Touch adds taps and gestures to the Magic Mouse glass top. Nothing is taken away.
               </p>
               <div class="pill-list">
                 <div class="pill-item">
                   <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Silent capacitive tap-to-click:</strong> Tap lightly instead of pressing the mechanical click.</span>
+                  <span><strong>Your physical click still works.</strong> Press as you always did. Taps are an extra way to click.</span>
                 </div>
                 <div class="pill-item">
                   <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Three-finger tap middle click:</strong> Open links in background tabs without modifier keys.</span>
+                  <span><strong>Apple's two-finger swipe stays.</strong> Swiping between Spaces works as macOS built it.</span>
                 </div>
                 <div class="pill-item">
                   <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>3-Finger trackpad drag:</strong> Move windows, select text, and drag design elements without pressing down.</span>
-                </div>
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Native 2-finger Space swipe preserved:</strong> macOS native desktop navigation remains completely intact.</span>
-                </div>
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Pinch to zoom & rotate:</strong> Pinch two fingers in or out to zoom, or twist them to rotate, in apps that support trackpad gestures.</span>
-                </div>
-                <div class="pill-item">
-                  <svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>CAD & 3D Orbit mode:</strong> Dedicated single-handed middle-drag orbit in Blender, Maya, and Unity.</span>
+                  <span><strong>Free taps now, Pro gestures after.</strong> Pro is free for 14 days, then a one-time license.</span>
                 </div>
               </div>
             </div>
@@ -2089,7 +2084,7 @@
         <div class="section-header">
           <span class="section-tag">Proof In Action</span>
           <h2 class="section-title" id="demo-heading">See Magical Touch in motion</h2>
-          <p class="section-desc">Watch how touch glass replaces mechanical clicks with fluid trackpad gestures.</p>
+          <p class="section-desc">Watch the taps and gestures Magical Touch adds to your Magic Mouse.</p>
         </div>
 
         <div class="video-container">
@@ -2136,7 +2131,7 @@
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
             </div>
             <h4>Silent Tap-to-Click</h4>
-            <p>Tap gently on the glass surface for left click. Tap lightly for a left click instead of pressing the mechanical button.</p>
+            <p>Tap gently on the glass surface for a left click. No press needed.</p>
           </div>
 
           <!-- Feature 2: Two-Finger Right Click -->
@@ -2146,7 +2141,7 @@
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 11V6a2 2 0 014 0v5M13 11V4a2 2 0 014 0v7M8 15c0 3.3 2.7 6 6 6s6-2.7 6-6v-3c0-1.1-.9-2-2-2s-2 .9-2 2"/></svg>
             </div>
             <h4>Two-Finger Right Click</h4>
-            <p>Right-click with a two-finger tap anywhere on the active glass area. Fast, consistent, and replaces awkward corner presses.</p>
+            <p>Right-click with a two-finger tap anywhere on the active glass area. Fast and consistent, no corner press needed.</p>
           </div>
 
           <!-- Feature 3: Three-Finger Middle Click -->
@@ -2300,7 +2295,7 @@
 <tr class="tier-row tier-free">
                   <th scope="row">
                     <strong>Silent Tap-to-Click</strong>
-                    <span class="row-subtext">Tap lightly instead of pressing the mechanical button</span>
+                    <span class="row-subtext">Tap lightly, no press needed</span>
                   </th>
                   <td class="center"><span class="tag-yes"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Yes</span></td>
                   <td class="center"><span class="tag-no">Mechanical click only</span></td>
@@ -2451,7 +2446,7 @@
                   <span class="comp-item-val highlight">✓ Yes</span>
                 </summary>
                 <div class="comp-item-details">
-                  <p class="comp-item-desc">Tap lightly instead of pressing the mechanical button.</p>
+                  <p class="comp-item-desc">Tap lightly, no press needed.</p>
                   <div class="comp-row"><span class="comp-label">Trackpad</span><span class="comp-val">✓ Yes</span></div>
                   <div class="comp-row"><span class="comp-label">Default Mouse</span><span class="comp-val tag-no">Mechanical only</span></div>
                   <div class="comp-row"><span class="comp-label">Magical Touch</span><span class="comp-val highlight">✓ Yes (Free)</span></div>
@@ -2691,7 +2686,7 @@
           <!-- Free Tier -->
           <div class="pricing-card">
             <h4>Magical Touch Free</h4>
-            <p class="pricing-desc">A silent tap-to-click utility for Magic Mouse owners.</p>
+            <p class="pricing-desc">1, 2 and 3 finger taps for Magic Mouse owners.</p>
             <div class="price-amount">
               <span class="price-num">$0</span>
               <span class="price-period">forever</span>
@@ -2920,8 +2915,8 @@
 
         <!-- Final CTA -->
         <div class="cta-banner">
-          <h2>Ready to tap instead of press?</h2>
-          <p>Download the free app, tap once, and feel the difference. Pro features are free for 14 days. Built by wskncode, questions to wskncode@gmail.com.</p>
+          <h2>Ready to add 1, 2 and 3 finger taps?</h2>
+          <p>Download the free app and tap once. Pro features are free for 14 days. Built by wskncode, questions to wskncode@gmail.com.</p>
           <div class="hero-actions">
             <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.1-b103/MagicalTouch-1.4.1-b103.dmg" class="btn btn-primary btn-lg">
               <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
