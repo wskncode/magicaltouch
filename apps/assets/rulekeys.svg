@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="platter-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EEF3FA"/>
+      <stop offset="100%" stop-color="#D4DFEF"/>
+    </linearGradient>
+    <linearGradient id="cap-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDF2FA"/>
+    </linearGradient>
+  </defs>
+  <rect fill="url(#platter-light)" stroke="#BAC7DC" stroke-width="3" x="12" y="12" width="232" height="232" rx="54"/>
+  <rect fill="#C8D4E8" x="48" y="48" width="160" height="160" rx="34"/>
+  <rect fill="url(#cap-light)" stroke="#FFFFFF" stroke-width="2" x="56" y="52" width="144" height="140" rx="28"/>
+  <circle cx="96" cy="100" r="11.5" fill="#0088FF"/>
+  <rect x="148.5" y="88.5" width="23" height="23" rx="5.5" transform="rotate(45 160 100)" fill="#0088FF"/>
+  <path d="M90 138 C108 162, 146 162, 163 139" fill="none" stroke="#0088FF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 137 L164 138 L161 157" fill="none" stroke="#0088FF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
