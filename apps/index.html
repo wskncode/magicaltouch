@@ -3,81 +3,682 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>wskncode: tiny native Mac apps</title>
-<meta name="description" content="Tiny native Mac apps by wskncode: Magical Touch (Magic Mouse taps), RuleKeys (spare-key shortcuts), KeyReMap (JIS to US keyboard), KeyCode Viewer and a Magic Mouse cheat sheet. Free to try.">
+<title>wskncode — Tiny native Mac apps. Free to try.</title>
+<meta name="description" content="Tiny native Mac apps by wskncode: Magical Touch (Magic Mouse taps), RuleKeys (spare-key shortcuts), KeyReMap (JIS to US keyboard), KeyCode Viewer and a Magic Mouse cheat sheet. Free to try, pay once to keep.">
 <link rel="canonical" href="https://wskncode.github.io/magicaltouch/apps/">
 <link rel="icon" href="assets/logo.jpg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="wskncode: tiny native Mac apps">
-<meta property="og:description" content="Magic Mouse taps, spare-key shortcuts, JIS-to-US keyboards. Free to try.">
+<meta property="og:title" content="wskncode — Tiny native Mac apps. Free to try.">
+<meta property="og:description" content="Magic Mouse taps, spare-key shortcuts, JIS-to-US keyboards. Free to try, pay once to keep.">
 <meta property="og:url" content="https://wskncode.github.io/magicaltouch/apps/">
 <meta property="og:image" content="https://wskncode.github.io/magicaltouch/apps/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#090D14">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://wskncode.github.io/magicaltouch/apps/#page",
+      "url": "https://wskncode.github.io/magicaltouch/apps/",
+      "name": "wskncode — Tiny native Mac apps",
+      "description": "Native macOS utilities by wskncode: Magical Touch, RuleKeys, KeyReMap, KeyCode Viewer, and the Magic Mouse Cheat Sheet."
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Magical Touch",
+            "softwareVersion": "1.4.2",
+            "operatingSystem": "macOS 12 or later (Apple Silicon)",
+            "applicationCategory": "UtilitiesApplication",
+            "url": "https://wskncode.github.io/magicaltouch/",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "RuleKeys",
+            "softwareVersion": "1.0.1",
+            "operatingSystem": "macOS 14 or later",
+            "applicationCategory": "UtilitiesApplication",
+            "url": "https://wskncode.github.io/rulekeys/",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "KeyReMap",
+            "softwareVersion": "2.0.1",
+            "operatingSystem": "macOS",
+            "applicationCategory": "UtilitiesApplication",
+            "url": "https://wskncode.github.io/keyremap/",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
-  :root { --bg:#090D14; --card:rgba(18,24,38,.82); --card-hover:rgba(30,40,60,.95); --line:rgba(148,163,184,.18); --accent:#38bdf8; --text:#f8fafc; --muted:#cbd5e1; --dim:#94a3b8; }
+  :root {
+    --bg: #090D14;
+    --surface: rgba(18, 24, 38, 0.84);
+    --surface-hover: rgba(28, 38, 58, 0.96);
+    --surface-soft: rgba(255, 255, 255, 0.035);
+    --line: rgba(148, 163, 184, 0.18);
+    --line-strong: rgba(56, 189, 248, 0.45);
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --dim: #94a3b8;
+  }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin:0; min-height:100vh; background: radial-gradient(900px 500px at 50% -10%, rgba(56,189,248,.14), transparent 70%), var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; line-height:1.45; }
-  main { max-width:560px; margin:0 auto; padding:40px 16px 32px; }
-  header { text-align:center; margin-bottom:28px; }
-  .logo { width:84px; height:84px; border-radius:50%; border:2px solid var(--line); display:block; margin:0 auto 14px; }
-  h1 { margin:0 0 6px; font-size:1.55rem; letter-spacing:-.01em; }
-  header p { margin:0; color:var(--muted); font-size:1rem; }
-  ul { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
-  a.app { display:flex; align-items:center; gap:14px; min-height:76px; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:16px; color:inherit; text-decoration:none; transition:background .15s, border-color .15s, transform .15s; }
-  a.app:hover, a.app:focus-visible { background:var(--card-hover); border-color:rgba(56,189,248,.55); transform:translateY(-1px); outline:none; }
-  a.app:focus-visible { box-shadow:0 0 0 3px rgba(56,189,248,.35); }
-  .ico { flex:0 0 52px; width:52px; height:52px; border-radius:12px; object-fit:cover; display:flex; align-items:center; justify-content:center; background:#18233a; color:var(--accent); font-weight:700; font-size:.95rem; letter-spacing:.02em; border:1px solid var(--line); }
-  .txt { flex:1; min-width:0; }
-  .name { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-weight:650; font-size:1.05rem; }
-  .tag { font-size:.72rem; font-weight:600; color:var(--accent); background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); border-radius:999px; padding:1px 8px; white-space:nowrap; }
-  .desc { display:block; margin-top:2px; color:var(--muted); font-size:.9rem; }
-  .arrow { flex:0 0 auto; color:var(--dim); font-size:1.3rem; }
-  footer { margin-top:28px; text-align:center; color:var(--dim); font-size:.85rem; }
-  footer a { color:var(--muted); display:inline-block; padding:14px 8px; }
-  @media (prefers-reduced-motion: reduce) { a.app { transition:none; } a.app:hover { transform:none; } }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(960px 520px at 50% -8%, rgba(56, 189, 248, 0.14), transparent 70%),
+      radial-gradient(640px 420px at 85% 25%, rgba(37, 99, 235, 0.10), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: rgba(9, 13, 20, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .nav-links a {
+    text-decoration: none;
+    padding: 8px 4px;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 18px 56px;
+  }
+
+  .hero {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+  .hero-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    display: block;
+    margin: 0 auto 14px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .hero p.lead {
+    margin: 0 auto 18px;
+    color: var(--muted);
+    font-size: 1.06rem;
+    max-width: 56ch;
+  }
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .trust-pills span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trust-pills svg {
+    width: 15px;
+    height: 15px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* Quick Problem Router */
+  .router {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .router-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .router-item:hover {
+    border-color: var(--line-strong);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .router-q { font-size: 0.78rem; color: var(--dim); }
+  .router-a { font-size: 0.92rem; font-weight: 650; color: var(--accent); }
+
+  /* Featured Flagship Card */
+  .featured {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+    padding: 24px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(24, 34, 56, 0.94), rgba(15, 22, 36, 0.96));
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    box-shadow: 0 22px 54px -26px rgba(0, 0, 0, 0.75);
+    margin-bottom: 20px;
+  }
+  .featured-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .featured-head img {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .featured-kicker {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 650;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .featured h2 {
+    margin: 2px 0 0;
+    font-size: 1.45rem;
+    letter-spacing: -0.02em;
+  }
+  .featured-desc {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .chip.accent {
+    background: rgba(56, 189, 248, 0.13);
+    border-color: rgba(56, 189, 248, 0.32);
+    color: var(--accent);
+  }
+  .chip.green {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.32);
+    color: var(--green);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 0.92rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--line);
+    color: var(--text);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: var(--line-strong);
+  }
+  .featured-media {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0b101b;
+    display: block;
+  }
+  .featured-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  /* Product Grid */
+  .section-label {
+    margin: 28px 0 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  a.app {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 92px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  a.app:hover, a.app:focus-visible {
+    background: var(--surface-hover);
+    border-color: rgba(56, 189, 248, 0.55);
+    transform: translateY(-1px);
+    outline: none;
+  }
+  .ico {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #18233a;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--line);
+  }
+  .txt { flex: 1; min-width: 0; }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-weight: 650;
+    font-size: 1.04rem;
+    margin-bottom: 4px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    padding: 1px 8px;
+    white-space: nowrap;
+  }
+  .tag.ver {
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--line);
+  }
+  .desc {
+    display: block;
+    color: var(--muted);
+    font-size: 0.89rem;
+    line-height: 1.45;
+  }
+  .submeta {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--dim);
+  }
+  .arrow {
+    flex: 0 0 auto;
+    color: var(--dim);
+    font-size: 1.3rem;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  /* Trust & Ask AI panels */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+  .panel {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .panel h3 {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+  .panel p { margin: 0 0 8px; }
+  .panel p:last-child { margin-bottom: 0; }
+  .panel a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .panel a:hover { text-decoration: underline; }
+  .ai-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ai-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.82rem;
+    color: var(--text) !important;
+  }
+  .ai-pill:hover {
+    border-color: var(--line-strong);
+    text-decoration: none !important;
+  }
+
+  footer {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    color: var(--dim);
+    font-size: 0.84rem;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .foot-links a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 2px;
+  }
+  .foot-links a:hover { color: var(--text); }
+
+  @media (max-width: 780px) {
+    .router, .featured, .grid, .info-grid {
+      grid-template-columns: 1fr;
+    }
+    .featured { padding: 18px; }
+    .nav-links { gap: 10px; font-size: 0.82rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.app, .btn, .router-item { transition: none; }
+    a.app:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <img class="logo" src="assets/logo.jpg" width="84" height="84" alt="wskncode logo">
-    <h1>wskncode</h1>
-    <p>Tiny native Mac apps. Free to try.</p>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <img src="assets/logo.jpg" width="30" height="30" alt="wskncode">
+      <span>wskncode</span>
+    </a>
+    <nav class="nav-links" aria-label="Hub Navigation">
+      <a href="#apps">All Apps</a>
+      <a href="#first-open">First Open</a>
+      <a href="mailto:wskncode@gmail.com">Support</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+  <header class="hero">
+    <img class="hero-logo" src="assets/logo.jpg" width="72" height="72" alt="wskncode logo">
+    <h1>Tiny native Mac apps.</h1>
+    <p class="lead">Built for everyday Magic Mouse and Mac keyboard friction. Free to try, pay once to keep—no subscriptions.</p>
+    <div class="trust-pills" aria-label="Store highlights">
+      <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Native macOS utilities</span>
+      <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>One-time licenses, zero subscriptions</span>
+      <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day refund on Pro apps</span>
+    </div>
   </header>
-  <ul>
-    <li><a class="app" href="https://wskncode.github.io/magicaltouch/">
-      <img class="ico" src="assets/magicaltouch.webp" width="52" height="52" alt="">
-      <span class="txt"><span class="name">Magical Touch <span class="tag">Free + Pro trial</span></span>
-      <span class="desc">Tap 1, 2 or 3 fingers on your Magic Mouse. Free taps and a 14-day Pro trial; Pro is $4.99 with code LAUNCH until Dec 31 (regular $10). macOS 12+, Apple Silicon.</span></span><span class="arrow" aria-hidden="true">›</span></a></li>
-    <li><a class="app" href="https://wskncode.github.io/rulekeys/">
-      <img class="ico" src="assets/rulekeys.svg" width="52" height="52" alt="">
-      <span class="txt"><span class="name">RuleKeys <span class="tag">Free + Pro trial</span></span>
-      <span class="desc">Turn one spare key into shortcuts that never clash with your apps.</span></span><span class="arrow" aria-hidden="true">›</span></a></li>
-    <li><a class="app" href="https://wskncode.github.io/keyremap/">
-      <img class="ico" src="assets/keyremap.svg" width="52" height="52" alt="">
-      <span class="txt"><span class="name">KeyReMap <span class="tag">$0+</span></span>
-      <span class="desc">Type US ANSI on a Japanese (JIS) MacBook keyboard. Pay what you want.</span></span><span class="arrow" aria-hidden="true">›</span></a></li>
-    <li><a class="app" href="https://wskncode.gumroad.com/l/vcyaas?utm_source=hub&amp;utm_medium=button">
-      <span class="ico" aria-hidden="true">KC</span>
-      <span class="txt"><span class="name">KeyCode Viewer <span class="tag">$0+</span></span>
-      <span class="desc">See key code, HID usage, character and modifiers for any key, live.</span></span><span class="arrow" aria-hidden="true">›</span></a></li>
-    <li><a class="app" href="https://wskncode.gumroad.com/l/magic-mouse-cheat-sheet?utm_source=hub&amp;utm_medium=button">
-      <span class="ico" aria-hidden="true">PDF</span>
-      <span class="txt"><span class="name">Magic Mouse Cheat Sheet <span class="tag">$0+</span></span>
-      <span class="desc">Magic Mouse taps, CAD orbit and window swipes on one page. Light and dark PDFs.</span></span><span class="arrow" aria-hidden="true">›</span></a></li>
-  </ul>
-  <footer><a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></footer>
+
+  <nav class="router" aria-label="Quick app picker">
+    <a class="router-item" data-utm href="https://wskncode.github.io/magicaltouch/?utm_source=hub&amp;utm_medium=router&amp;utm_campaign=magicaltouch">
+      <span class="router-q">Want 1/2/3-finger taps on Magic Mouse?</span>
+      <span class="router-a">Try Magical Touch →</span>
+    </a>
+    <a class="router-item" data-utm href="https://wskncode.github.io/rulekeys/?utm_source=hub&amp;utm_medium=router&amp;utm_campaign=rulekeys">
+      <span class="router-q">Tired of 4-finger shortcut stretches?</span>
+      <span class="router-a">Try RuleKeys →</span>
+    </a>
+    <a class="router-item" data-utm href="https://wskncode.github.io/keyremap/?utm_source=hub&amp;utm_medium=router&amp;utm_campaign=keyremap">
+      <span class="router-q">Japanese MacBook, want US keys?</span>
+      <span class="router-a">Try KeyReMap →</span>
+    </a>
+  </nav>
+
+  <section id="apps" aria-label="Featured and all apps">
+    <article class="featured">
+      <div>
+        <div class="featured-head">
+          <img src="assets/magicaltouch.webp" width="52" height="52" alt="Magical Touch icon">
+          <div>
+            <span class="featured-kicker">Featured App · Updated v1.4.2 (Build 108)</span>
+            <h2>Magical Touch</h2>
+          </div>
+        </div>
+        <p class="featured-desc">Tap 1, 2 or 3 fingers on your Magic Mouse—click, right-click, and middle-click free forever while your physical click and native gestures stay intact. Pro adds 3-finger drag, 3D orbit, pinch/rotate, and up/down window swipes.</p>
+        <div class="meta-chips">
+          <span class="chip green">1/2/3-finger taps Free forever</span>
+          <span class="chip accent">14-day Pro trial · $4.99 LAUNCH until Dec 31 ($10 reg.)</span>
+          <span class="chip">macOS 12+ · Apple Silicon</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" data-utm href="https://wskncode.github.io/magicaltouch/?utm_source=hub&amp;utm_medium=card&amp;utm_campaign=magicaltouch">Explore Magical Touch →</a>
+          <a class="btn btn-secondary" data-utm href="https://wskncode.gumroad.com/l/magicaltouch/LAUNCH?utm_source=hub&amp;utm_medium=button&amp;utm_campaign=magicaltouch" target="_blank" rel="noopener">Get Pro · $4.99</a>
+        </div>
+      </div>
+      <a class="featured-media" data-utm href="https://wskncode.github.io/magicaltouch/?utm_source=hub&amp;utm_medium=preview&amp;utm_campaign=magicaltouch" aria-label="View Magical Touch landing page and video tour">
+        <img src="../assets/video-poster.jpg" width="960" height="540" alt="Magical Touch v1.4.2 preview">
+      </a>
+    </article>
+
+    <div class="section-label">All Mac Apps &amp; Guides</div>
+    <div class="grid">
+      <a class="app" data-utm href="https://wskncode.github.io/rulekeys/?utm_source=hub&amp;utm_medium=card&amp;utm_campaign=rulekeys">
+        <img class="ico" src="assets/rulekeys.svg" width="52" height="52" alt="">
+        <span class="txt">
+          <span class="name">RuleKeys <span class="tag">Free 1 rule + Pro trial</span> <span class="tag ver">v1.0.1</span></span>
+          <span class="desc">Turn one spare key into shortcuts that never clash with your apps, with separate rules per keyboard.</span>
+          <span class="submeta">$3.99 founding price (RKLAUNCH, $9.99 reg.) · macOS 14+</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="app" data-utm href="https://wskncode.github.io/keyremap/?utm_source=hub&amp;utm_medium=card&amp;utm_campaign=keyremap">
+        <img class="ico" src="assets/keyremap.svg" width="52" height="52" alt="">
+        <span class="txt">
+          <span class="name">KeyReMap <span class="tag">$0+ ($10 suggested)</span> <span class="tag ver">v2.0.1</span></span>
+          <span class="desc">Make your MacBook's built-in Japanese (JIS) keyboard type like US ANSI from login to Universal Control.</span>
+          <span class="submeta">Free JIS-to-US sticker layout included · External keyboards untouched</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="app" data-utm href="https://wskncode.gumroad.com/l/vcyaas?utm_source=hub&amp;utm_medium=button&amp;utm_campaign=keycode_viewer" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">KC</span>
+        <span class="txt">
+          <span class="name">KeyCode Viewer <span class="tag">$0+</span></span>
+          <span class="desc">See key code, HID usage, character and modifiers for any key, live.</span>
+          <span class="submeta">Pay what you want on Gumroad · macOS utility</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="app" data-utm href="https://wskncode.gumroad.com/l/magic-mouse-cheat-sheet?utm_source=hub&amp;utm_medium=button&amp;utm_campaign=cheat_sheet" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">PDF</span>
+        <span class="txt">
+          <span class="name">Magic Mouse Cheat Sheet <span class="tag">$0+</span></span>
+          <span class="desc">Magic Mouse taps, CAD orbit and window swipes on one page. Light and dark PDFs.</span>
+          <span class="submeta">Pay what you want PDF guide · Instant download</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="info-grid" id="first-open" aria-label="First open guide and AI quick check">
+    <div class="panel">
+      <h3>Honest note on first launch</h3>
+      <p>Our apps are signed with an Apple Development certificate and are <strong>not Apple-notarized yet</strong>, so macOS asks you to allow them once on first launch: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple Support guide</a>).</p>
+      <p>Both Magical Touch and RuleKeys include a 14-day full Pro trial upfront (no card) and a 14-day money-back guarantee on purchases.</p>
+    </div>
+    <div class="panel">
+      <h3>Ask AI about wskncode apps</h3>
+      <p>Want a quick second opinion on compatibility or how our tools compare?</p>
+      <div class="ai-links">
+        <a class="ai-pill" href="https://chatgpt.com/?q=Compare+wskncode+Mac+apps%3A+Magical+Touch+%281%2F2%2F3-finger+Magic+Mouse+taps+on+macOS+12%2B+Apple+Silicon%29%2C+RuleKeys+%28per-keyboard+hold%2Ftap+shortcuts+on+macOS+14%2B%29%2C+and+KeyReMap+%28built-in+JIS+MacBook+to+US+ANSI%29." target="_blank" rel="noopener">Ask ChatGPT</a>
+        <a class="ai-pill" href="https://claude.ai/new?q=Compare+wskncode+Mac+apps%3A+Magical+Touch+%281%2F2%2F3-finger+Magic+Mouse+taps+on+macOS+12%2B+Apple+Silicon%29%2C+RuleKeys+%28per-keyboard+hold%2Ftap+shortcuts+on+macOS+14%2B%29%2C+and+KeyReMap+%28built-in+JIS+MacBook+to+US+ANSI%29." target="_blank" rel="noopener">Ask Claude</a>
+        <a class="ai-pill" href="https://www.perplexity.ai/search?q=wskncode+Mac+utilities+Magical+Touch+RuleKeys+KeyReMap" target="_blank" rel="noopener">Ask Perplexity</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 wskncode · Support: <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></span>
+    <div class="foot-links">
+      <a href="https://www.threads.com/@wskncode" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="https://www.instagram.com/wskncode/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.youtube.com/@wskncode" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://github.com/wskncode" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
 </main>
+
 <script>
-  /* Passes an incoming utm_source / utm_medium / utm_campaign on to every outbound link (our landing pages and Gumroad), so Gumroad can show x, threads, directories. Silent on any error. */
+  /* Passes an incoming utm_source / utm_medium / utm_campaign on to every tracked outbound link (landing pages and Gumroad), while preserving default campaign/content tags. */
   (function () {
     try {
       var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
-      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+        var v = q.get(k);
+        if (v && ok.test(v)) inc[k] = v;
+      });
       if (!inc.utm_source) return;
-      document.querySelectorAll('a.app').forEach(function (a) {
+      document.querySelectorAll('a[data-utm]').forEach(function (a) {
         var u = new URL(a.href, location.href);
         if (/(^|\.)gumroad\.com$/.test(u.hostname)) {
           var pos = [u.searchParams.get('utm_medium'), u.searchParams.get('utm_campaign')].filter(Boolean).join('_');
