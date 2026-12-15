@@ -7,18 +7,26 @@
   <meta name="description" content="1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.">
   <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wskncode.github.io/magicaltouch/">
   <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
 
   <!-- Open Graph -->
+  <meta property="og:site_name" content="wskncode">
   <meta property="og:title" content="Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse">
   <meta property="og:description" content="1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.">
   <meta property="og:image" content="https://wskncode.github.io/magicaltouch/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Magical Touch for Apple Magic Mouse: 1, 2, 3 finger taps and Pro gestures">
   <meta property="og:url" content="https://wskncode.github.io/magicaltouch/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://wskncode.github.io/magicaltouch/assets/og-image.png">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Magical Touch: 1, 2, 3 finger taps for Apple Magic Mouse">
+  <meta name="twitter:description" content="1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.">
+  <meta name="twitter:image" content="https://wskncode.github.io/magicaltouch/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Magical Touch for Apple Magic Mouse: 1, 2, 3 finger taps and Pro gestures">
 
   <script>
     (function () {
@@ -44,7 +52,7 @@
         "operatingSystem": "macOS 12 Monterey or newer (Apple Silicon)",
         "applicationCategory": "UtilitiesApplication",
         "url": "https://wskncode.github.io/magicaltouch/",
-        "downloadUrl": "https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg",
+        "downloadUrl": "https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg",
         "image": "https://wskncode.github.io/magicaltouch/assets/icon.png",
         "screenshot": "https://wskncode.github.io/magicaltouch/assets/screenshot-gestures.png",
         "description": "1, 2 and 3 finger taps for Apple Magic Mouse on macOS: click, right-click and middle-click, free forever. Pro adds 3-finger drag, 3D orbit, pinch zoom and window swipes.",
@@ -59,7 +67,7 @@
           {
             "@type": "Question",
             "name": "macOS says it can't check Magical Touch. How do I open it?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Magical Touch is code-signed but not yet notarized by Apple, so macOS may block the first launch. Drag Magical Touch to Applications, try to open it once, then go to System Settings > Privacy & Security > Open Anyway." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Magical Touch is distributed directly outside the Mac App Store, so macOS may block the first launch. Drag Magical Touch to Applications, try to open it once, then go to System Settings > Privacy & Security > Open Anyway." }
           },
           {
             "@type": "Question",
@@ -1806,6 +1814,19 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    html[data-theme="light"] .footer-badge {
+      background: var(--card-raised);
+      border-color: var(--line-card);
+    }
+
+    .mobile-only-meta {
+      display: none;
+    }
+
+    html.is-mobile-device .mobile-only-meta {
+      display: inline-flex;
+    }
+
     .footer-badge a {
       display: inline-flex;
       align-items: center;
@@ -1879,14 +1900,17 @@
         font-size: 0.84rem;
         min-height: 40px;
       }
-      .hero { padding: 20px 0 32px; }
-      .hero h1 { font-size: clamp(1.85rem, 6.4vw, 2.5rem); max-width: 100%; }
-      .hero-eyebrow { font-size: 0.68rem; padding: 6px 12px; border-radius: 14px; text-align: center; }
+      .hero { padding: 16px 0 28px; }
+      .hero h1 { font-size: clamp(1.8rem, 6.2vw, 2.4rem); max-width: 100%; margin-bottom: 12px; }
+      .hero p.lead { font-size: 0.96rem; margin-bottom: 16px; }
+      .hero-eyebrow { font-size: 0.68rem; padding: 5px 10px; border-radius: 14px; text-align: center; margin-bottom: 10px; }
       .hero-meta-links .meta-sep { display: none; }
-      .hero-meta-links { gap: 4px 12px; }
+      .hero-meta-links { gap: 4px 12px; margin-bottom: 10px; font-size: 0.8rem; }
+      .hero-trust-line { gap: 6px 14px; margin-bottom: 16px; font-size: 0.78rem; }
+      .mobile-only-meta { display: inline-flex; }
       .brand span { font-size: 0.96rem; }
       .hero-flute { inset: 6px 6px 200px; }
-      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions { flex-direction: column; width: 100%; gap: 10px; margin-bottom: 12px; }
       .hero-actions .btn { width: 100%; }
       .taps,
       .keep-strip,
@@ -2010,8 +2034,8 @@
           <svg class="icon-moon" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
           <svg class="icon-sun" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-        <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-secondary nav-download">Download Free</a>
-        <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=header" class="btn btn-primary nav-pro">
+        <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-secondary nav-download">Download Free</a>
+        <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=header" target="_blank" rel="noopener" class="btn btn-primary nav-pro">
           <span class="nav-pro-text-desktop">Get Pro · $3.00</span>
           <span class="nav-pro-text-mobile">Pro · $3.00</span>
         </a>
@@ -2032,36 +2056,36 @@
         <h1 id="hero-heading">Tap 1, 2 or 3 fingers <span class="h-muted">on your Magic Mouse.</span></h1>
 
         <p class="lead">
-          Keep your physical click and every native Magic Mouse gesture. Add Free forever tap-to-click, right-click, and middle-click, then Pro gestures on top.
+          Keep your physical click and native gestures. Tap 1, 2 or 3 fingers free forever, then add drag, 3D orbit, and window swipes with a 14-day Pro trial.
         </p>
 
         <div class="hero-actions">
-          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=hero" class="btn btn-primary btn-lg">
-            <span>Get Pro · $3.00 (YEAREND)</span>
-          </a>
-          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-secondary btn-lg">
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-primary btn-lg">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span>Download Free (14-day trial)</span>
+          </a>
+          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+            <span>Get Pro · $3.00 (was $10 · YEAREND)</span>
           </a>
         </div>
 
         <div class="hero-meta-links">
           <a href="#demo"><strong>Watch it work</strong> (22s video)</a>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <span>YEAREND (70% off) through Dec 31, 2026<span id="launch-left"></span></span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <button type="button" class="hero-meta-link-btn" id="send-to-mac-btn" aria-live="polite">
+          <span>YEAREND (70% off, $3.00 vs. $10 reg.) through Dec 31, 2026<span id="launch-left"></span></span>
+          <span class="meta-sep mobile-only-meta" aria-hidden="true">·</span>
+          <button type="button" class="hero-meta-link-btn mobile-only-meta" id="send-to-mac-btn" aria-live="polite">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span id="send-to-mac-label">Send link to my Mac</span>
           </button>
           <span class="meta-sep" aria-hidden="true">·</span>
-          <a href="#faq">First open: allow once (not notarized)</a>
+          <a href="#faq-open">First open: allow once (steps below)</a>
         </div>
 
         <div class="hero-trust-line" aria-label="Product guarantees">
-          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Works offline, no account</span>
-          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Private by default</span>
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day Pro trial, no card</span>
+          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day money-back guarantee</span>
+          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Works offline, no account</span>
         </div>
 
         <!-- Peeking Interactive Product Frame -->
@@ -2294,8 +2318,8 @@
         </ul>
         <p class="pro-free-note">Also included Free forever: 4 sensitivity/timing sliders, visual active-area editor, Launch at Login, and hide menu bar icon.</p>
         <div class="hero-actions pro-actions">
-          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
-          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=pro_more" class="btn btn-secondary btn-lg"><span>Get Pro $3.00 (YEAREND)</span></a>
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
+          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pro_more" target="_blank" rel="noopener" class="btn btn-secondary btn-lg"><span>Get Pro $3.00 (YEAREND)</span></a>
         </div>
       </div>
     </section>
@@ -2553,7 +2577,7 @@
 
         <details class="specs-drawer">
           <summary>
-            <span>Full Build 109 (v1.4.2) Free &amp; Pro spec list</span>
+            <span>Full Build 110 (v1.4.2) Free &amp; Pro spec list</span>
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </summary>
           <div class="specs-drawer-body">
@@ -2616,13 +2640,13 @@
                   <img src="assets/screenshot-gestures.png" alt="Magical Touch Gestures tab with Pro active: Clicking is Free, Dragging is Pro" width="700" height="730" loading="lazy" decoding="async">
                 </picture>
               </div>
-              <p class="tab-caption">Clicking (1, 2, 3 finger taps) stays Free forever; Dragging, Window Actions, and Zoom &amp; Rotate unlock with Pro or the 14-day trial.</p>
+              <p class="tab-caption">Clicking (1, 2, 3 finger taps) stays Free forever; Dragging, Window Actions, and Zoom &amp; Rotate switch on with Pro or the 14-day trial.</p>
             </div>
             <div class="tab-panel" id="tab-1" role="tabpanel" aria-labelledby="tab-btn-1">
               <div class="screenshot-frame">
                 <picture>
                   <source srcset="assets/screenshot-active-area.webp" type="image/webp">
-                  <img src="assets/screenshot-active-area.png" alt="Magical Touch Active surface boundary editor tab" width="700" height="572" loading="lazy" decoding="async">
+                  <img src="assets/screenshot-active-area.png" alt="Magical Touch Active surface boundary editor tab" width="700" height="572" decoding="async">
                 </picture>
               </div>
               <p class="tab-caption">Trim left, right, top, and bottom margins on the glass surface so resting fingers stay out of the tap zone.</p>
@@ -2631,7 +2655,7 @@
               <div class="screenshot-frame">
                 <picture>
                   <source srcset="assets/screenshot-sensitivity.webp" type="image/webp">
-                  <img src="assets/screenshot-sensitivity.png" alt="Magical Touch Sensitivity sliders tab" width="700" height="572" loading="lazy" decoding="async">
+                  <img src="assets/screenshot-sensitivity.png" alt="Magical Touch Sensitivity sliders tab" width="700" height="572" decoding="async">
                 </picture>
               </div>
               <p class="tab-caption">Four sensitivity and timing sliders let you dial in tap duration, movement threshold, suppression, and tracking speed.</p>
@@ -2640,7 +2664,7 @@
               <div class="screenshot-frame">
                 <picture>
                   <source srcset="assets/screenshot-general.webp" type="image/webp">
-                  <img src="assets/screenshot-general.png" alt="Magical Touch General Settings tab" width="700" height="412" loading="lazy" decoding="async">
+                  <img src="assets/screenshot-general.png" alt="Magical Touch General Settings tab" width="700" height="412" decoding="async">
                 </picture>
               </div>
               <p class="tab-caption">Configure Launch at Login, menu bar visibility, Welcome Screen, and optional anonymous usage statistics.</p>
@@ -2649,7 +2673,7 @@
               <div class="screenshot-frame">
                 <picture>
                   <source srcset="assets/screenshot-license.webp" type="image/webp">
-                  <img src="assets/screenshot-license.png" alt="Magical Touch License tab with an active Pro license" width="700" height="572" loading="lazy" decoding="async">
+                  <img src="assets/screenshot-license.png" alt="Magical Touch License tab with an active Pro license" width="700" height="572" decoding="async">
                 </picture>
               </div>
               <p class="tab-caption">Activate or deactivate your one-time Gumroad Pro key in seconds, with offline verification after activation.</p>
@@ -2692,12 +2716,12 @@
           <div class="trust-cell">
             <span class="trust-num">05</span>
             <h3>Clear Open Anyway step</h3>
-            <p>Signed with an Apple Development certificate and not yet notarized, so macOS asks once via System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</p>
+            <p>Distributed directly outside the Mac App Store, so macOS asks once on first launch via System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</p>
           </div>
           <div class="trust-cell">
             <span class="trust-num">06</span>
             <h3>14-day refund, pay once</h3>
-            <p>Try Pro free for 14 days with no card. Unlock once with YEAREND ($3.00 through Dec 31, 2026, $10 regular) with a 14-day money-back guarantee.</p>
+            <p>Try Pro free for 14 days with no card. Buy once with YEAREND ($3.00 through Dec 31, 2026, $10 regular) with a 14-day money-back guarantee.</p>
           </div>
         </div>
       </div>
@@ -2712,7 +2736,7 @@
         </div>
         <ol class="how-steps">
           <li><strong>1. Download</strong><span>Get the free DMG and drag Magical Touch to Applications.</span></li>
-          <li><strong>2. Allow it once</strong><span>It is not notarized yet, so macOS asks once. <a href="#faq">Steps in the FAQ</a>.</span></li>
+          <li><strong>2. Allow it once</strong><span>Distributed outside the Mac App Store, so macOS asks once. <a href="#faq-open">Steps in the FAQ</a>.</span></li>
           <li><strong>3. Tap</strong><span>Tap the Magic Mouse glass. The 14-day Pro trial is included.</span></li>
         </ol>
       </div>
@@ -2754,15 +2778,16 @@
               <li><svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>14-day full free Pro trial included</strong></span></li>
               <li><svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>No time limit, no ads, no sign-up</strong></span></li>
             </ul>
-            <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-secondary btn-lg">
+            <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-secondary btn-lg">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               <span>Download Free DMG</span>
             </a>
+            <p class="pricing-guarantee">First open: System Settings &gt; Privacy &amp; Security &gt; Open Anyway (<a href="#faq-open">steps</a>).</p>
           </div>
 
           <div class="pricing-card featured">
             <h3>Magical Touch Pro</h3>
-            <p class="pricing-desc">Full gesture superpowers: 3-finger drag, CAD orbit, zoom &amp; rotate, and window swipes.</p>
+            <p class="pricing-desc">Drag, CAD orbit, zoom &amp; rotate, and window swipes. $3.00 with YEAREND (70% off $10) through Dec 31, 2026.</p>
             <div class="price-amount">
               <span class="price-num">$3.00</span>
               <span class="price-strike">$10.00</span>
@@ -2778,7 +2803,7 @@
               <li><svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>In-app license activation</strong></span></li>
               <li><svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Future updates included</strong></span></li>
             </ul>
-            <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=pricing" class="btn btn-primary btn-lg">
+            <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pricing" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
               <span>Get Pro with Code YEAREND ($3.00)</span>
             </a>
             <p class="pricing-guarantee">Buy once. 14-day money-back guarantee: email wskncode@gmail.com with your order ID.</p>
@@ -2802,7 +2827,7 @@
               <svg class="faq-chevron" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-content">
-              <p>Magical Touch is code-signed but not yet notarized by Apple, so macOS may block the first launch. You only need to allow it once:</p>
+              <p>Magical Touch is distributed directly outside the Mac App Store, so macOS may block the first launch. You only need to allow it once:</p>
               <p>Drag Magical Touch to Applications and try to open it once. Then go to <strong>System Settings &gt; Privacy &amp; Security</strong>, scroll to <strong>Security</strong> and click <strong>Open Anyway</strong> for Magical Touch (it appears for about an hour after the attempt). Confirm with <strong>Open</strong>.</p>
               <p>Details from Apple: <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Safely open apps on your Mac</a>.</p>
             </div>
@@ -2824,7 +2849,7 @@
               <svg class="faq-chevron" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
             </summary>
             <div class="faq-content">
-              <p>It needs an Apple Silicon Mac (M1 or newer) and macOS 12+. It is not notarized yet, so macOS asks you to allow it once on first launch. Adjust the active touch area in Settings if your palm brushes the glass. If something is missing for you, tell us at wskncode@gmail.com.</p>
+              <p>It needs an Apple Silicon Mac (M1 or newer) and macOS 12+. Distributed outside the Mac App Store, so macOS asks you to allow it once on first launch. Adjust the active touch area in Settings if your palm brushes the glass. If something is missing for you, tell us at wskncode@gmail.com.</p>
             </div>
           </details>
 
@@ -2946,11 +2971,11 @@
           <h2>Ready to add 1, 2 and 3 finger taps?</h2>
           <p>Download the free app and tap once. Pro features are free for 14 days. Built by wskncode, questions to wskncode@gmail.com.</p>
           <div class="hero-actions" style="margin-bottom: 0;">
-            <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-primary btn-lg">
+            <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-primary btn-lg">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               <span>Download free for Mac</span>
             </a>
-            <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=faq" class="btn btn-secondary btn-lg">
+            <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=faq" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
               <span>Get Pro $3.00 (YEAREND)</span>
             </a>
           </div>
@@ -2960,8 +2985,8 @@
   </main>
 
   <aside class="mobile-sticky-bar" aria-label="Quick Actions">
-    <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?utm_source=landing&utm_medium=button&utm_campaign=sticky" class="btn btn-primary sticky-btn">Get Pro · $3.00</a>
-    <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b109/MagicalTouch-1.4.2-b109.dmg" class="btn btn-secondary sticky-btn">Download Free</a>
+    <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b110/MagicalTouch-1.4.2-b110.dmg" class="btn btn-primary sticky-btn">Download Free</a>
+    <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=sticky" target="_blank" rel="noopener" class="btn btn-secondary sticky-btn">Get Pro · $3.00</a>
   </aside>
 
   <footer>
@@ -3162,12 +3187,32 @@
       });
     })();
 
+    (function () {
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('is-mobile-device');
+      }
+      function openFaqHash() {
+        if (location.hash === '#faq-open') {
+          var item = document.getElementById('faq-open');
+          if (item) item.open = true;
+        }
+      }
+      openFaqHash();
+      window.addEventListener('hashchange', openFaqHash);
+      document.querySelectorAll('a[href="#faq-open"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var item = document.getElementById('faq-open');
+          if (item) item.open = true;
+        });
+      });
+    })();
+
     /* Passes an incoming utm_source / utm_medium / utm_campaign on to the Gumroad links, so Gumroad can show x, threads, directories. Silent on any error. */
     (function () {
       try {
         var q = new URLSearchParams(location.search), inc = {}, ok = /^[A-Za-z0-9_.~-]{1,64}$/;
         ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { var v = q.get(k); if (v && ok.test(v)) inc[k] = v; });
-        if (!inc.utm_source) return;
+        if (!inc.utm_source && !inc.utm_medium && !inc.utm_campaign) return;
         document.querySelectorAll('a[href*="gumroad.com/"]').forEach(function (a) {
           var u = new URL(a.href, location.href);
           if (!/(^|\.)gumroad\.com$/.test(u.hostname)) return;
