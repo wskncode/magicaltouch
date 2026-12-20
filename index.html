@@ -1579,22 +1579,36 @@
     .how-steps a { color: var(--accent); }
 
     /* Maker note & Pricing */
+    .sec-compact {
+      padding: clamp(32px, 4vw, 48px) 0;
+    }
+
     .maker-note {
-      max-width: 820px;
-      margin: 0 auto 28px;
+      max-width: 780px;
+      margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--line-card);
-      border-radius: 16px;
-      padding: 20px 24px;
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       box-shadow: var(--shadow-card);
     }
 
-    .maker-note-quote {
-      font-size: 0.98rem;
-      line-height: 1.58;
+    .maker-note-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .maker-note-body {
+      font-size: 1rem;
+      line-height: 1.62;
       color: var(--ink);
     }
 
@@ -1603,13 +1617,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 0.84rem;
-      color: var(--ink-dim);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-top: 2px;
     }
-
-    .maker-note-meta strong { color: var(--ink-muted); }
-    .maker-note-meta a { color: var(--accent); text-decoration: none; }
-    .maker-note-meta a:hover { text-decoration: underline; }
 
     .pricing-grid {
       display: grid;
@@ -1995,6 +2007,8 @@
       .mac-window-title,
       .window-title { display: none; }
       .screenshot-frame img { max-height: 280px; }
+      .maker-note { padding: 18px 20px; }
+      .maker-note-body { font-size: 0.95rem; }
       .pricing-card { padding: 24px 18px; }
       .mobile-sticky-bar {
         display: flex;
@@ -2781,6 +2795,17 @@
       </div>
     </section>
 
+    <!-- Maker Note -->
+    <section class="sec sec-compact" id="maker-note" aria-labelledby="maker-note-heading">
+      <div class="container">
+        <aside class="maker-note">
+          <h2 class="maker-note-label" id="maker-note-heading">Note from the maker</h2>
+          <p class="maker-note-body">I built Magical Touch for Mac users who like the Magic Mouse but want silent taps and 3-finger gestures. Try every Pro gesture free for 14 days, or keep tap-to-click and 3-finger middle click free forever.</p>
+          <p class="maker-note-meta">Maker of Magical Touch, wskncode</p>
+        </aside>
+      </div>
+    </section>
+
     <!-- 08 Pricing -->
     <section class="sec" id="pricing" aria-labelledby="pricing-heading">
       <div class="container">
@@ -2789,15 +2814,6 @@
           <h2 class="section-title" id="pricing-heading">Start free. <span class="h-muted">Upgrade when you want Pro.</span></h2>
           <p class="section-desc">Pay once, no subscription. The Pro license includes future updates.</p>
         </div>
-
-        <aside class="maker-note" aria-label="Maker note">
-          <p class="maker-note-quote">“I built Magical Touch for Apple Silicon Macs so Magic Mouse keeps its physical click and all native gestures while gaining 1, 2, and 3 finger taps, drag, and window swipes.”</p>
-          <div class="maker-note-meta">
-            <strong>wskncode</strong>
-            <span>·</span>
-            <span>Indie macOS developer · <a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a></span>
-          </div>
-        </aside>
 
         <div class="pricing-grid">
           <div class="pricing-card">
