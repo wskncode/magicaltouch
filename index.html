@@ -1770,6 +1770,148 @@
     }
     .faq-steps strong { color: var(--ink); }
 
+    /* Release Notes Drawer */
+    .release-notes-drawer {
+      max-width: 840px;
+      margin: 24px auto 0;
+      background: var(--card);
+      border: 1px solid var(--line-card);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    .release-notes-drawer[open] {
+      border-color: var(--line-strong);
+    }
+
+    .release-notes-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      cursor: pointer;
+      min-height: 48px;
+      list-style: none;
+      user-select: none;
+    }
+
+    .release-notes-summary::-webkit-details-marker { display: none; }
+
+    .release-notes-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .release-notes-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .release-notes-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .release-notes-summary-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .release-notes-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      white-space: nowrap;
+    }
+
+    .release-notes-body {
+      padding: 4px 20px 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .release-entry {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .release-entry:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 12px;
+    }
+
+    .release-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .release-entry-version {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .release-entry-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .release-entry ul {
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .release-notes-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+    }
+
+    .release-notes-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .release-notes-link:hover {
+      text-decoration: underline;
+    }
+
     /* Final CTA */
     .cta-banner {
       background: var(--flute-bg);
@@ -1997,6 +2139,9 @@
       .window-title { display: none; }
       .screenshot-frame img { max-height: 280px; }
       .pricing-card { padding: 24px 18px; }
+      .release-notes-summary { padding: 14px 16px; }
+      .release-notes-meta { display: none; }
+      .release-notes-body { padding: 4px 16px 16px; }
       .mobile-sticky-bar {
         display: flex;
         position: fixed;
@@ -3187,6 +3332,61 @@
             </div>
           </details>
         </div>
+
+        <details class="release-notes-drawer" id="release-notes">
+          <summary class="release-notes-summary">
+            <span class="release-notes-summary-left">
+              <span class="release-notes-badge">v1.4.2</span>
+              <span class="release-notes-title">What's new in Magical Touch</span>
+            </span>
+            <span class="release-notes-summary-right">
+              <span class="release-notes-meta">Build 112 · Dec 2026</span>
+              <svg class="faq-chevron" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <div class="release-notes-body">
+            <div class="release-entry">
+              <div class="release-entry-head">
+                <span class="release-entry-version">v1.4.2 (Build 112)</span>
+                <span class="release-entry-date">Dec 19, 2026</span>
+              </div>
+              <ul>
+                <li>Re-syncs the Magic Mouse after quick reconnects and keeps taps and gestures from stalling behind an unresponsive app.</li>
+                <li>Fixed Deactivate This Mac so deactivating no longer leaves a license stuck as active, and added an Applications folder shortcut inside the DMG.</li>
+                <li>Added a first-open Welcome screen with an explicit On/Off choice for optional anonymous usage statistics.</li>
+              </ul>
+            </div>
+
+            <div class="release-entry">
+              <div class="release-entry-head">
+                <span class="release-entry-version">v1.4.1</span>
+                <span class="release-entry-date">Dec 4, 2026</span>
+              </div>
+              <ul>
+                <li>Reorganized Settings so all gesture toggles live in the Gestures tab, grouped into Free and Pro sections.</li>
+                <li>Added an in-Settings "Update available" notice when a newer build is ready, plus a privacy toggle for optional anonymous stats in Settings &gt; General.</li>
+                <li>Improved 14-day trial status checks after Mac wake and unlock for users who keep the app running continuously.</li>
+              </ul>
+            </div>
+
+            <div class="release-entry">
+              <div class="release-entry-head">
+                <span class="release-entry-version">v1.4.0</span>
+                <span class="release-entry-date">Nov 26, 2026</span>
+              </div>
+              <ul>
+                <li>Made silent 1-finger tap-to-click, 2-finger right-click, 3-finger middle click, and sensitivity tuning free forever.</li>
+                <li>Added CAD/3D middle-drag orbit mode and customizable modifier keys (Option, Command, Control, Shift) for secondary three-finger up/down swipes.</li>
+                <li>Fixed Full Screen and Show Desktop window actions.</li>
+              </ul>
+            </div>
+
+            <div class="release-notes-footer">
+              <span>Requires macOS 12+ on Apple Silicon Macs</span>
+              <a class="release-notes-link" href="https://github.com/wskncode/magicaltouch-releases/releases" target="_blank" rel="noopener">Full release notes &rarr;</a>
+            </div>
+          </div>
+        </details>
 
         <div class="cta-banner">
           <h2>Ready to add 1, 2 and 3 finger taps?</h2>
