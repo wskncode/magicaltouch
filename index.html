@@ -1578,14 +1578,21 @@
 
     .how-steps a { color: var(--accent); }
 
-    /* Maker note & Pricing */
+    /* Maker note, Buyer quote & Pricing */
     .sec-compact {
       padding: clamp(32px, 4vw, 48px) 0;
     }
 
-    .maker-note {
-      max-width: 780px;
+    .maker-buyer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 860px;
       margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .maker-note {
       background: var(--card);
       border: 1px solid var(--line-card);
       border-left: 3px solid var(--accent);
@@ -1607,12 +1614,13 @@
     }
 
     .maker-note-body {
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.62;
       color: var(--ink);
     }
 
     .maker-note-meta {
+      margin-top: auto;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -1620,7 +1628,80 @@
       font-size: 0.86rem;
       font-weight: 600;
       color: var(--ink-muted);
-      padding-top: 2px;
+      padding-top: 6px;
+    }
+
+    .buyer-quote {
+      background: var(--card-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .buyer-quote-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .buyer-quote-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--success);
+    }
+
+    .buyer-quote-mark {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--ink-faint);
+      user-select: none;
+    }
+
+    .buyer-quote-body {
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .buyer-quote-meta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .buyer-quote-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .pricing-grid {
@@ -1938,6 +2019,7 @@
       .transform-grid,
       .trust-grid,
       .how-steps,
+      .maker-buyer-grid,
       .pricing-grid,
       .specs-drawer-body {
         grid-template-columns: minmax(0, 1fr);
@@ -2007,8 +2089,10 @@
       .mac-window-title,
       .window-title { display: none; }
       .screenshot-frame img { max-height: 280px; }
-      .maker-note { padding: 18px 20px; }
-      .maker-note-body { font-size: 0.95rem; }
+      .maker-note,
+      .buyer-quote { padding: 18px 20px; }
+      .maker-note-body,
+      .buyer-quote-body { font-size: 0.95rem; }
       .pricing-card { padding: 24px 18px; }
       .mobile-sticky-bar {
         display: flex;
@@ -2795,14 +2879,28 @@
       </div>
     </section>
 
-    <!-- Maker Note -->
-    <section class="sec sec-compact" id="maker-note" aria-labelledby="maker-note-heading">
+    <!-- Maker Note & Buyer Quote -->
+    <section class="sec sec-compact" id="maker-note" aria-label="Note from the maker and buyer quote">
       <div class="container">
-        <aside class="maker-note">
-          <h2 class="maker-note-label" id="maker-note-heading">Note from the maker</h2>
-          <p class="maker-note-body">I built Magical Touch for Mac users who like the Magic Mouse but want silent taps and 3-finger gestures. Try every Pro gesture free for 14 days, or keep tap-to-click and 3-finger middle click free forever.</p>
-          <p class="maker-note-meta">Maker of Magical Touch, wskncode</p>
-        </aside>
+        <div class="maker-buyer-grid">
+          <aside class="maker-note" aria-labelledby="maker-note-heading">
+            <h2 class="maker-note-label" id="maker-note-heading">Note from the maker</h2>
+            <p class="maker-note-body">I built Magical Touch for Mac users who like the Magic Mouse but want silent taps and 3-finger gestures. Try every Pro gesture free for 14 days, or keep tap-to-click and 3-finger middle click free forever.</p>
+            <p class="maker-note-meta">Maker of Magical Touch, wskncode</p>
+          </aside>
+
+          <figure class="buyer-quote" id="buyer-quote" aria-labelledby="buyer-quote-heading">
+            <div class="buyer-quote-head">
+              <span class="buyer-quote-badge" id="buyer-quote-heading">From a buyer</span>
+              <span class="buyer-quote-mark" aria-hidden="true">&ldquo;</span>
+            </div>
+            <blockquote class="buyer-quote-body">&ldquo;The gesture I rely on most is the three-finger tap and drag. I upgraded to the Pro version immediately because of the pinch and zoom and three-finger drag. Pro enhanced my workflow by bringing trackpad features to the Magic Mouse.&rdquo;</blockquote>
+            <figcaption class="buyer-quote-meta">
+              <span class="buyer-quote-avatar" aria-hidden="true">J</span>
+              <span>James, Magical Touch buyer</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
