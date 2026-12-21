@@ -1583,6 +1583,14 @@
       padding: clamp(32px, 4vw, 48px) 0;
     }
 
+    .sec-compact .section-header {
+      margin-bottom: 28px;
+    }
+
+    .sec-compact .section-title {
+      margin-bottom: 0;
+    }
+
     .maker-buyer-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2879,12 +2887,17 @@
       </div>
     </section>
 
-    <!-- Maker Note & Buyer Quote -->
-    <section class="sec sec-compact" id="maker-note" aria-label="Note from the maker and buyer quote">
+    <!-- 08 Testimonials (Maker Note & Buyer Quote) -->
+    <section class="sec sec-compact" id="maker-note" aria-labelledby="testimonials-heading">
       <div class="container">
+        <div class="section-header">
+          <p class="section-kicker"><span class="k-num">08</span><span>Testimonials</span></p>
+          <h2 class="section-title" id="testimonials-heading">Real workflow feedback. <span class="h-muted">Plus a note from the maker.</span></h2>
+        </div>
+
         <div class="maker-buyer-grid">
           <aside class="maker-note" aria-labelledby="maker-note-heading">
-            <h2 class="maker-note-label" id="maker-note-heading">Note from the maker</h2>
+            <h3 class="maker-note-label" id="maker-note-heading">Note from the maker</h3>
             <p class="maker-note-body">I built Magical Touch for Mac users who like the Magic Mouse but want silent taps and 3-finger gestures. Try every Pro gesture free for 14 days, or keep tap-to-click and 3-finger middle click free forever.</p>
             <p class="maker-note-meta">Maker of Magical Touch, wskncode</p>
           </aside>
@@ -2904,11 +2917,11 @@
       </div>
     </section>
 
-    <!-- 08 Pricing -->
+    <!-- 09 Pricing -->
     <section class="sec" id="pricing" aria-labelledby="pricing-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">08</span><span>Pricing</span></p>
+          <p class="section-kicker"><span class="k-num">09</span><span>Pricing</span></p>
           <h2 class="section-title" id="pricing-heading">Start free. <span class="h-muted">Upgrade when you want Pro.</span></h2>
           <p class="section-desc">Pay once, no subscription. The Pro license includes future updates.</p>
         </div>
@@ -2965,11 +2978,11 @@
       </div>
     </section>
 
-    <!-- 09 FAQ -->
+    <!-- 10 FAQ -->
     <section class="sec sec-tint" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">09</span><span>Got Questions?</span></p>
+          <p class="section-kicker"><span class="k-num">10</span><span>Got Questions?</span></p>
           <h2 class="section-title" id="faq-heading">Frequently Asked <span class="h-muted">Questions.</span></h2>
         </div>
 
