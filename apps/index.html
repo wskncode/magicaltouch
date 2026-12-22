@@ -397,10 +397,44 @@
       gap: 10px 20px;
       font-size: 0.82rem;
       color: var(--ink-muted);
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
     .hero-trust-line span { display: inline-flex; align-items: center; gap: 6px; }
     .hero-trust-line svg { width: 14px; height: 14px; color: var(--success); flex-shrink: 0; }
+
+    .studio-trust-bar {
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 14px;
+      padding: 8px 14px;
+      margin-bottom: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--line-card);
+      background: rgba(19, 23, 32, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    html[data-theme="light"] .studio-trust-bar { background: rgba(255, 255, 255, 0.84); }
+    .studio-trust-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .studio-trust-bar a { color: var(--ink); text-decoration: none; font-weight: 600; transition: color 0.15s ease; }
+    .studio-trust-bar a:hover { color: var(--accent); text-decoration: underline; }
+    .studio-trust-sep { color: var(--ink-dim); }
 
     /* Peeking Window */
     .hero-stage-window {
@@ -667,6 +701,7 @@
       .hero h1 { font-size: clamp(1.9rem, 7vw, 2.5rem); max-width: 100%; }
       .hero-eyebrow { font-size: 0.7rem; padding: 6px 12px; border-radius: 14px; }
       .router, .featured, .grid, .trust-grid { grid-template-columns: minmax(0, 1fr); }
+      .studio-trust-bar { justify-content: flex-start; text-align: left; font-size: 0.76rem; padding: 10px 12px; margin-bottom: 16px; }
       .featured { padding: 16px; }
       .stage-body { padding: 14px; }
       .chip { white-space: normal; }
@@ -717,6 +752,18 @@
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Native macOS utilities</span>
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>One-time licenses, zero subscriptions</span>
           <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day refund on Pro apps</span>
+        </div>
+
+        <div class="studio-trust-bar" aria-label="Studio releases and support">
+          <span class="studio-trust-badge">wskncode</span>
+          <span>Independent macOS utility studio. Public releases:</span>
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases" target="_blank" rel="noopener">Magical Touch</a>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/wskncode/rulekeys/releases" target="_blank" rel="noopener">RuleKeys</a>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="https://github.com/wskncode/keyremap/releases" target="_blank" rel="noopener">KeyReMap</a>
+          <span class="studio-trust-sep" aria-hidden="true">·</span>
+          <a href="mailto:wskncode@gmail.com">Direct support</a>
         </div>
 
         <div class="hero-stage-window" id="featured">
@@ -838,8 +885,8 @@
         <div class="trust-grid">
           <div class="trust-cell">
             <span class="trust-num">01</span>
-            <h3>Direct Mac download (allow once)</h3>
-            <p>Our apps are distributed directly outside the Mac App Store, so macOS asks you to allow them once on first launch: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple Support guide</a>).</p>
+            <h3>Honest first-launch steps</h3>
+            <p>Our DMG apps (Magical Touch, RuleKeys) are direct downloads outside the Mac App Store, so macOS asks once on first launch: <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong> (<a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple Support guide</a>). KeyReMap installs via Terminal (<code>sudo ./install.sh</code>) with no <code>.app</code> bundle or Accessibility prompt, and the Cheat Sheet is a plain PDF.</p>
           </div>
           <div class="trust-cell">
             <span class="trust-num">02</span>
@@ -848,8 +895,8 @@
           </div>
           <div class="trust-cell">
             <span class="trust-num">03</span>
-            <h3>On-Mac local processing</h3>
-            <p>Every utility runs locally on your Mac with zero cloud accounts, no ad tracking, and optional anonymous feature stats you can switch off in Settings.</p>
+            <h3>Local processing &amp; clear privacy</h3>
+            <p>Every utility runs locally on your Mac with zero accounts and no ad tracking. Magical Touch and RuleKeys never log or upload typed text or keystrokes; optional anonymous usage counts can be switched off anytime in Settings. KeyReMap and the Cheat Sheet collect zero telemetry.</p>
           </div>
           <div class="trust-cell">
             <span class="trust-num">04</span>
