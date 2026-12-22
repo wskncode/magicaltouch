@@ -862,8 +862,8 @@
 
     .keep-strip {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--line-soft);
     }
@@ -2477,6 +2477,230 @@
         width: 100%;
       }
     }
+
+    /* Hardware Requirement Badge, First Launch & Privacy Callout, Maker & Proof Bar, Setup Visual */
+    .hero-req-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(19, 23, 32, 0.72);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      max-width: 100%;
+    }
+    html[data-theme="light"] .hero-req-line {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .hero-req-line svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .first-launch-callout {
+      width: 100%;
+      max-width: 860px;
+      margin: 4px auto 22px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+    }
+    .fl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--window-chrome);
+      border-bottom: 1px solid var(--line-card);
+    }
+    .fl-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fl-head-left svg {
+      width: 16px;
+      height: 16px;
+      color: var(--success);
+      flex-shrink: 0;
+    }
+    .fl-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .fl-head-right a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .fl-head-right a:hover {
+      text-decoration: underline;
+    }
+    .fl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+    .fl-col {
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .fl-col + .fl-col {
+      border-left: 1px solid var(--line-soft);
+    }
+    .fl-col strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .fl-col-title {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .fl-telemetry-line {
+      padding: 9px 16px;
+      border-top: 1px solid var(--line-soft);
+      background: var(--panel);
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fl-telemetry-line strong {
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .fl-telemetry-line svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .maker-proof-bar {
+      width: 100%;
+      max-width: 860px;
+      margin: 20px auto 0;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      font-size: 0.86rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-card);
+    }
+    .maker-proof-bar svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .maker-proof-bar strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .maker-proof-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .maker-proof-bar a:hover {
+      text-decoration: underline;
+    }
+
+    .setup-visual-card {
+      max-width: 920px;
+      margin: 20px auto 0;
+      background: var(--window-bg);
+      border: 1px solid var(--line-card);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-window);
+    }
+    .setup-visual-body {
+      padding: 16px;
+      background: var(--panel);
+    }
+    .setup-visual-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+    .setup-visual-caption {
+      padding: 11px 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .setup-visual-caption a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .setup-visual-caption a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .fl-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .fl-col + .fl-col {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+      }
+      .hero-req-line {
+        border-radius: 12px;
+        font-size: 0.82rem;
+        padding: 7px 12px;
+        text-align: left;
+      }
+      .maker-proof-bar {
+        padding: 12px 14px;
+        font-size: 0.84rem;
+      }
+      .setup-visual-body {
+        padding: 10px;
+      }
+    }
 </style>
 </head>
 <body>
@@ -2492,7 +2716,8 @@
       <nav aria-label="Main Navigation">
         <ul class="nav-links">
           <li><a href="#demo">Demo</a></li>
-          <li><a href="#pro-more">Features</a></li>
+          <li><a href="#pro-more">Pro Gestures</a></li>
+          <li><a href="#comparison">Compare</a></li>
           <li><a href="#screenshots">Preview</a></li>
           <li><a href="#pricing">Pricing</a></li>
         </ul>
@@ -2518,43 +2743,67 @@
       <div class="container hero-in">
         <p class="hero-eyebrow">
           <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>v1.4.2 · macOS 12+ · Apple Silicon (M1–M4) · Free + 14-day Pro trial</span>
+          <span>v1.4.2 · Free core taps forever · 14-day full Pro trial</span>
         </p>
 
         <h1 id="hero-heading">Tap 1, 2 or 3 fingers <span class="h-muted">on your Magic Mouse.</span></h1>
 
         <p class="lead">
-          Keep your physical click and native gestures. Tap 1, 2 or 3 fingers free forever, then add drag, 3D orbit, and window swipes with a 14-day Pro trial.
+          Keep your physical click and native gestures. Core taps stay free forever, plus a 14-day full Pro trial with no card required.
         </p>
 
         <div class="hero-actions">
           <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b112/MagicalTouch-1.4.2-b112.dmg" class="btn btn-primary btn-lg">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span class="btn-label"><span>Free download for Apple Silicon Macs</span><small class="btn-sub">macOS 12 or later &middot; 14-day Pro trial</small></span>
+            <span class="btn-label"><span>Download Free</span><small class="btn-sub">Core taps free forever &middot; 14-day full Pro trial, no card</small></span>
           </a>
           <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=hero" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
-            <span>Get Pro · $3.00 (was $10 · YEAREND)</span>
+            <span class="btn-label"><span>Get Pro &middot; $3.00 one-time</span><small class="btn-sub">(year-end offer, regular $10, through Dec 31, 2026 &middot; 14-day refund)</small></span>
           </a>
         </div>
 
+        <p class="hero-req-line">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25"/></svg>
+          <span>Requires an Apple Magic Mouse + Apple Silicon Mac (macOS 12+).</span>
+        </p>
+
         <div class="hero-meta-links">
           <a href="#demo"><strong>Watch it work</strong> (24s video)</a>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>YEAREND (70% off, $3.00 vs. $10 reg.) through Dec 31, 2026<span id="launch-left"></span></span>
-          <span class="meta-sep mobile-only-meta" aria-hidden="true">·</span>
+          <span class="meta-sep" aria-hidden="true">&middot;</span>
+          <a href="#faq-open" id="hero-first-open-link" data-open-first-steps aria-haspopup="dialog">First open: 2-click guide</a>
+          <span class="meta-sep mobile-only-meta" aria-hidden="true">&middot;</span>
           <button type="button" class="hero-meta-link-btn mobile-only-meta" id="send-to-mac-btn" aria-live="polite">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span id="send-to-mac-label">Send link to my Mac</span>
           </button>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <a href="#faq-open" id="hero-first-open-link" data-open-first-steps aria-haspopup="dialog">First open: allow once (3 steps)</a>
         </div>
 
-        <div class="hero-trust-line" aria-label="Product guarantees">
-          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day Pro trial, no card</span>
-          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>14-day money-back guarantee</span>
-          <span><svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Works offline, no account</span>
-        </div>
+        <aside class="first-launch-callout" aria-labelledby="first-launch-callout-title">
+          <div class="fl-head">
+            <span class="fl-head-left" id="first-launch-callout-title">
+              <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              <span>First Launch &amp; Privacy</span>
+            </span>
+            <span class="fl-head-right">
+              <span>Runs 100% on your Mac &middot; Offline</span>
+              <a href="#how">See setup guide &darr;</a>
+            </span>
+          </div>
+          <div class="fl-grid">
+            <div class="fl-col">
+              <span class="fl-col-title">Why macOS asks for Open Anyway</span>
+              Direct independent macOS download outside the Mac App Store. First launch takes 2 clicks (<strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>). Runs 100% on your Mac, delete anytime.
+            </div>
+            <div class="fl-col">
+              <span class="fl-col-title">Why Accessibility permission</span>
+              macOS requires it only to trigger Magic Mouse gestures. Touch input is processed locally on your Mac, works offline, and needs no account.
+            </div>
+          </div>
+          <div class="fl-telemetry-line">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span><strong>Optional usage stats:</strong> anonymous, opt-out in Settings, zero personal data.</span>
+          </div>
+        </aside>
 
         <!-- Peeking Interactive Product Frame -->
         <div class="hero-stage-window">
@@ -2645,13 +2894,14 @@
                   <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                   <span><strong>All native gestures stay intact.</strong> 360° scroll, Smart Zoom, page &amp; Spaces swipes, and Mission Control keep working.</span>
                 </div>
-                <div class="keep-item">
-                  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Free taps forever, Pro after.</strong> 14-day full Pro trial included, then $3.00 YEAREND ($10 regular).</span>
-                </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="maker-proof-bar" role="note" aria-label="About the maker and proof">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p>Built by <strong>wskncode</strong>, an independent macOS utility studio (Magical Touch, <a href="https://wskncode.github.io/rulekeys/" target="_blank" rel="noopener">RuleKeys</a>, <a href="https://wskncode.github.io/keyremap/" target="_blank" rel="noopener">KeyReMap</a>). Direct email support (<a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a>), <a href="https://github.com/wskncode/magicaltouch-releases/releases" target="_blank" rel="noopener">public GitHub releases (v1.4.2)</a>, and a 14-day no-questions refund.</p>
         </div>
       </div>
     </section>
@@ -2691,92 +2941,13 @@
       </div>
     </section>
 
-    <!-- 02 Why it feels different -->
-    <section class="sec" id="transformation" aria-labelledby="transformation-heading">
+    <!-- 02 Pro Gestures -->
+    <section class="sec" id="pro-more" aria-labelledby="pro-more-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">02</span><span>Why It Feels Different</span></p>
-          <h2 class="section-title" id="transformation-heading">Your Magic Mouse, <span class="h-muted">expanded.</span></h2>
-          <p class="section-desc">Keep your physical click and all native Magic Mouse gestures. Add the taps and Pro motions you already expect on Mac.</p>
-        </div>
-
-        <div class="transform-grid">
-          <article class="transform-card" aria-labelledby="transform-before-title">
-            <div class="transform-stage">
-              <span class="transform-pill">Out of the box</span>
-              <span class="transform-context">Default macOS</span>
-            </div>
-            <h3 id="transform-before-title">Press to click. Scroll, Smart Zoom &amp; swipe.</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
-                <span>Every click is a physical press.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                <span>No tap-to-click, right-click tap, or middle-click.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                <span>No three-finger drag, window swipes, or pinch to zoom.</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="transform-card transform-card--after" aria-labelledby="transform-after-title">
-            <div class="transform-stage">
-              <span class="transform-pill">With Magical Touch</span>
-              <span class="transform-context">v1.4.2</span>
-            </div>
-            <h3 id="transform-after-title">Tap, drag, and swipe right on the glass.</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Free forever:</strong> 1-finger click, 2-finger right-click, 3-finger middle-click.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span><strong>Pro (14-day trial):</strong> 3-finger drag, Up/Down window swipes, 3D orbit, pinch &amp; rotate.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Your physical click, scrolling, Smart Zoom, page &amp; Spaces swipes, and Mission Control stay intact.</span>
-              </li>
-            </ul>
-          </article>
-
-          <article class="transform-card transform-card--impact" aria-labelledby="transform-impact-title">
-            <div class="transform-stage">
-              <span class="transform-pill">In your daily flow</span>
-              <span class="transform-context">Daily workflow</span>
-            </div>
-            <h3 id="transform-impact-title">Less reaching. More flow.</h3>
-            <ul class="transform-list">
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Open background browser tabs with a light three-finger tap.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Select text, move windows, and orbit 3D scenes without holding click.</span>
-              </li>
-              <li>
-                <svg class="transform-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Fill, snap, or minimize windows in one upward or downward swipe.</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Then Pro adds more -->
-    <section class="sec sec-tint" id="pro-more" aria-labelledby="pro-more-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker"><span class="k-num">03</span><span>Pro Gestures</span></p>
+          <p class="section-kicker"><span class="k-num">02</span><span>Pro Gestures</span></p>
           <h2 class="section-title" id="pro-more-heading">Then Pro <span class="h-muted">adds more.</span></h2>
-          <p class="section-desc">14-day full trial included. One-time Pro license for $3.00 (70% off) with code YEAREND through Dec 31, 2026 ($10 regular).</p>
+          <p class="section-desc">Try every Pro gesture free for 14 days with no card. Upgrade once for $3.00 (year-end offer, regular $10, through Dec 31, 2026).</p>
         </div>
         <ul class="pro-list">
           <li><h3>Three-finger drag</h3><p>Rest three fingers and move to drag windows and select text without holding click.</p></li>
@@ -2784,19 +2955,19 @@
           <li><h3>CAD &amp; 3D orbit</h3><p>Routes three-finger drag to middle-drag in Blender, Maya, and Unity for one-handed viewport orbit.</p></li>
           <li><h3>Pinch to zoom &amp; rotate</h3><p>Pinch two fingers to zoom or twist to rotate in apps that support trackpad gestures.</p></li>
         </ul>
-        <p class="pro-free-note">Also included Free forever: 4 sensitivity/timing sliders, visual active-area editor, Launch at Login, and hide menu bar icon.</p>
+        <p class="pro-free-note">Also free forever: 4 sensitivity/timing sliders, active-area boundary editor, Launch at Login, and menu bar controls.</p>
         <div class="hero-actions pro-actions">
-          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b112/MagicalTouch-1.4.2-b112.dmg" class="btn btn-primary btn-lg"><span>Download free, trial included</span></a>
-          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pro_more" target="_blank" rel="noopener" class="btn btn-secondary btn-lg"><span>Get Pro $3.00 (YEAREND)</span></a>
+          <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b112/MagicalTouch-1.4.2-b112.dmg" class="btn btn-primary btn-lg"><span>Download Free (14-day Pro trial)</span></a>
+          <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pro_more" target="_blank" rel="noopener" class="btn btn-secondary btn-lg"><span>Get Pro &middot; $3.00 one-time (year-end offer)</span></a>
         </div>
       </div>
     </section>
 
-    <!-- 04 Comparison -->
-    <section class="sec" id="comparison" aria-labelledby="comparison-heading">
+    <!-- 03 Comparison -->
+    <section class="sec sec-tint" id="comparison" aria-labelledby="comparison-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">04</span><span>A Fair Question</span></p>
+          <p class="section-kicker"><span class="k-num">03</span><span>A Fair Question</span></p>
           <h2 class="section-title" id="comparison-heading">Can’t macOS <span class="h-muted">already do this?</span></h2>
           <p class="section-desc">macOS gives Magic Mouse a physical click, scrolling, Smart Zoom, page &amp; Spaces swipes, and Mission Control. Magical Touch keeps all of them and adds 1, 2, and 3 finger taps plus Pro gestures.</p>
 
@@ -2869,7 +3040,7 @@
                   <th colspan="4" scope="colgroup">
                     <div class="comp-section-inner">
                       <span class="comp-sec-pill pill-pro">Pro Tier</span>
-                      <span class="comp-sec-title-text">Power Workflows (14-Day Free Trial · $3.00 YEAREND / $10 One-Time)</span>
+                      <span class="comp-sec-title-text">Power Workflows (14-Day Free Trial · $3.00 one-time year-end offer, regular $10)</span>
                     </div>
                   </th>
                 </tr>
@@ -3072,11 +3243,11 @@
       </div>
     </section>
 
-    <!-- 05 Consolidated Tabbed App Showcase -->
-    <section class="sec sec-tint" id="screenshots" aria-labelledby="screenshots-heading">
+    <!-- 04 Consolidated Tabbed App Showcase -->
+    <section class="sec" id="screenshots" aria-labelledby="screenshots-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">05</span><span>Inside the App</span></p>
+          <p class="section-kicker"><span class="k-num">04</span><span>Inside the App</span></p>
           <h2 class="section-title" id="screenshots-heading">Simple controls <span class="h-muted">in your menu bar.</span></h2>
           <p class="section-desc">Switch tabs inside one clean window to see gestures, active touch boundaries, sensitivity sliders, and license controls.</p>
         </div>
@@ -3151,70 +3322,46 @@
       </div>
     </section>
 
-    <!-- 06 Numbered 01-06 Trust & Spec Grid -->
-    <section class="sec" id="trust-specs" aria-labelledby="trust-specs-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker"><span class="k-num">06</span><span>Trust &amp; Specs</span></p>
-          <h2 class="section-title" id="trust-specs-heading">Honest specs <span class="h-muted">before you download.</span></h2>
-          <p class="section-desc">Clear guarantees on what stays free, how your Mac handles first launch, and how privacy works.</p>
-        </div>
-
-        <div class="trust-grid">
-          <div class="trust-cell">
-            <span class="trust-num">01</span>
-            <h3>Free forever taps</h3>
-            <p>1-finger click, 2-finger right-click, 3-finger middle-click, sensitivity sliders, and active area tuning keep working even if you never buy Pro.</p>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">02</span>
-            <h3>Native click &amp; gestures intact</h3>
-            <p>Nothing is removed. Physical click, 360° scroll, Smart Zoom, page &amp; Spaces swipes, and Mission Control keep working as Apple built them.</p>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">03</span>
-            <h3>On-Mac processing</h3>
-            <p>Runs locally in your menu bar on Apple Silicon Macs (macOS 12+). Works offline with no account or sign-up needed.</p>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">04</span>
-            <h3>Opt-out telemetry</h3>
-            <p>First-launch Welcome screen lets you toggle TelemetryDeck anonymous usage stats On or Off. Never collects IP, name, email, key, or typed text.</p>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">05</span>
-            <h3>Clear Open Anyway step</h3>
-            <p>Distributed directly outside the Mac App Store, so macOS asks once on first launch via System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</p>
-          </div>
-          <div class="trust-cell">
-            <span class="trust-num">06</span>
-            <h3>14-day refund, pay once</h3>
-            <p>Try Pro free for 14 days with no card. Buy once with YEAREND ($3.00 through Dec 31, 2026, $10 regular) with a 14-day money-back guarantee.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 Ready in 3 steps -->
+    <!-- 05 Ready in 3 steps -->
     <section class="sec sec-tint" id="how" aria-labelledby="how-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">07</span><span>Quick Setup</span></p>
+          <p class="section-kicker"><span class="k-num">05</span><span>Quick Setup</span></p>
           <h2 class="section-title" id="how-heading">Ready in <span class="h-muted">3 steps.</span></h2>
+          <p class="section-desc">Direct macOS download outside the Mac App Store. Runs 100% on your Mac with no account required.</p>
         </div>
         <ol class="how-steps">
-          <li><strong>1. Download</strong><span>Get the free DMG and drag Magical Touch to Applications.</span></li>
-          <li><strong>2. Allow it once</strong><span>Distributed outside the Mac App Store, so macOS asks once. <a href="#faq-open">Steps in the FAQ</a>.</span></li>
-          <li><strong>3. Tap</strong><span>Tap the Magic Mouse glass. The 14-day Pro trial is included.</span></li>
+          <li><strong>1. Download &amp; Drag</strong><span>Get the free DMG and drag Magical Touch into Applications.</span></li>
+          <li><strong>2. Allow Once (2 clicks)</strong><span>Open <strong>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</strong>, then turn Magical Touch ON in <strong>Accessibility</strong>.</span></li>
+          <li><strong>3. Tap Your Glass</strong><span>Core taps work free forever, and the 14-day full Pro trial starts automatically.</span></li>
         </ol>
+
+        <figure class="setup-visual-card">
+          <div class="window-topbar">
+            <div class="mac-dots" aria-hidden="true">
+              <span class="mac-dot mac-dot-red"></span>
+              <span class="mac-dot mac-dot-yellow"></span>
+              <span class="mac-dot mac-dot-green"></span>
+            </div>
+            <span class="window-title">macOS First Launch Walkthrough · Open Anyway + Accessibility</span>
+            <span class="window-status-pill">One time only</span>
+          </div>
+          <div class="setup-visual-body">
+            <img src="assets/first-launch-guide.svg" alt="Visual guide: Step 1 click Open Anyway under System Settings > Privacy and Security; Step 2 turn Magical Touch ON under Accessibility." width="920" height="340" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="setup-visual-caption">
+            <span>Visual walkthrough of the two one-time System Settings switches (Open Anyway + Accessibility).</span>
+            <a href="#faq-open">Read full step-by-step FAQ &rarr;</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 08 Testimonials (Maker Note & Buyer Quote) -->
+    <!-- 06 Testimonials (Maker Note & Buyer Quote) -->
     <section class="sec sec-compact" id="maker-note" aria-labelledby="testimonials-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">08</span><span>Testimonials</span></p>
+          <p class="section-kicker"><span class="k-num">06</span><span>Testimonials</span></p>
           <h2 class="section-title" id="testimonials-heading">Real workflow feedback. <span class="h-muted">Plus a note from the maker.</span></h2>
         </div>
 
@@ -3237,14 +3384,19 @@
             </figcaption>
           </figure>
         </div>
+
+        <div class="maker-proof-bar" role="note" aria-label="Studio details and refund guarantee">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p>Built by <strong>wskncode</strong>, an independent macOS utility studio (Magical Touch, <a href="https://wskncode.github.io/rulekeys/" target="_blank" rel="noopener">RuleKeys</a>, <a href="https://wskncode.github.io/keyremap/" target="_blank" rel="noopener">KeyReMap</a>). Direct email support (<a href="mailto:wskncode@gmail.com">wskncode@gmail.com</a>), <a href="https://github.com/wskncode/magicaltouch-releases/releases" target="_blank" rel="noopener">public GitHub releases (v1.4.2)</a>, and a 14-day no-questions refund.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 09 Pricing -->
-    <section class="sec" id="pricing" aria-labelledby="pricing-heading">
+    <!-- 07 Pricing -->
+    <section class="sec sec-tint" id="pricing" aria-labelledby="pricing-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">09</span><span>Pricing</span></p>
+          <p class="section-kicker"><span class="k-num">07</span><span>Pricing</span></p>
           <h2 class="section-title" id="pricing-heading">Start free. <span class="h-muted">Upgrade when you want Pro.</span></h2>
           <p class="section-desc">Pay once, no subscription. The Pro license includes future updates.</p>
         </div>
@@ -3269,14 +3421,14 @@
             </ul>
             <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b112/MagicalTouch-1.4.2-b112.dmg" class="btn btn-secondary btn-lg">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span class="btn-label"><span>Free download for Apple Silicon Macs</span><small class="btn-sub">macOS 12 or later</small></span>
+              <span class="btn-label"><span>Download Free</span><small class="btn-sub">Apple Magic Mouse + Apple Silicon Mac (macOS 12+)</small></span>
             </a>
             <p class="pricing-guarantee">First open: System Settings &gt; Privacy &amp; Security &gt; Open Anyway (<a href="#faq-open">steps</a>).</p>
           </div>
 
           <div class="pricing-card featured">
             <h3>Magical Touch Pro</h3>
-            <p class="pricing-desc">Drag, CAD orbit, zoom &amp; rotate, and window swipes. $3.00 with YEAREND (70% off $10) through Dec 31, 2026.</p>
+            <p class="pricing-desc">Drag, CAD orbit, zoom &amp; rotate, and window swipes. Year-end offer: $3.00 one-time (regular $10) through Dec 31, 2026.</p>
             <div class="price-amount">
               <span class="price-num">$3.00</span>
               <span class="price-strike">$10.00</span>
@@ -3293,7 +3445,7 @@
               <li><svg class="check-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span><strong>Future updates included</strong></span></li>
             </ul>
             <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=pricing" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-              <span>Get Pro with Code YEAREND ($3.00)</span>
+              <span class="btn-label"><span>Get Pro &middot; $3.00 one-time</span><small class="btn-sub">(year-end offer, regular $10, through Dec 31, 2026 &middot; 14-day refund)</small></span>
             </a>
             <p class="pricing-guarantee">Buy once. 14-day money-back guarantee: email wskncode@gmail.com with your order ID.</p>
           </div>
@@ -3301,11 +3453,11 @@
       </div>
     </section>
 
-    <!-- 10 FAQ -->
-    <section class="sec sec-tint" id="faq" aria-labelledby="faq-heading">
+    <!-- 08 FAQ -->
+    <section class="sec" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker"><span class="k-num">10</span><span>Got Questions?</span></p>
+          <p class="section-kicker"><span class="k-num">08</span><span>Got Questions?</span></p>
           <h2 class="section-title" id="faq-heading">Frequently Asked <span class="h-muted">Questions.</span></h2>
         </div>
 
@@ -3517,14 +3669,14 @@
 
         <div class="cta-banner">
           <h2>Ready to add 1, 2 and 3 finger taps?</h2>
-          <p>Download the free app and tap once. Pro features are free for 14 days. Built by wskncode, questions to wskncode@gmail.com.</p>
+          <p>Download Free for Apple Magic Mouse + Apple Silicon Mac (macOS 12+). Core taps stay free forever, with a 14-day full Pro trial and no card required.</p>
           <div class="hero-actions" style="margin-bottom: 0;">
             <a href="https://github.com/wskncode/magicaltouch-releases/releases/download/v1.4.2-b112/MagicalTouch-1.4.2-b112.dmg" class="btn btn-primary btn-lg">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-              <span>Download free for Mac</span>
+              <span>Download Free</span>
             </a>
             <a href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=button&amp;utm_campaign=faq" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
-              <span>Get Pro $3.00 (YEAREND)</span>
+              <span>Get Pro &middot; $3.00 one-time (year-end offer)</span>
             </a>
           </div>
         </div>
@@ -3595,7 +3747,7 @@
           <a id="dl-helper-steps" href="#faq-open">Full steps</a>
         </p>
         <div class="fo-modal-actions">
-          <a id="dl-helper-buy" class="btn btn-primary" href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=post_download&amp;utm_campaign=yearend" target="_blank" rel="noopener">Lock in Pro · $3.00 (YEAREND)</a>
+          <a id="dl-helper-buy" class="btn btn-primary" href="https://wskncode.gumroad.com/l/magicaltouch/YEAREND?wanted=true&amp;utm_source=landing&amp;utm_medium=post_download&amp;utm_campaign=yearend" target="_blank" rel="noopener">Get Pro &middot; $3.00 one-time (year-end offer)</a>
           <button type="button" id="dl-helper-done" class="btn btn-secondary">Got it</button>
         </div>
       </div>

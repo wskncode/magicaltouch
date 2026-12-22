@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-labelledby="flg-title flg-desc">
+  <title id="flg-title">First launch visual guide for macOS System Settings</title>
+  <desc id="flg-desc">Two-step macOS System Settings guide: first click Open Anyway under Privacy and Security, then turn Magical Touch on under Accessibility.</desc>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#0f131b"/>
+    </linearGradient>
+    <linearGradient id="btnBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="0" y="0" width="920" height="340" rx="16" fill="url(#bgGrad)"/>
+  <rect x="0.5" y="0.5" width="919" height="339" rx="15.5" fill="none" stroke="rgba(255,255,255,0.1)"/>
+
+  <!-- PANEL 1: Privacy & Security > Open Anyway -->
+  <g transform="translate(24, 24)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="424" height="292" rx="14" fill="#1a202c" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <!-- Window Chrome -->
+    <path d="M0 14 A14 14 0 0 1 14 0 H410 A14 14 0 0 1 424 14 V38 H0 Z" fill="#222938"/>
+    <line x1="0" y1="38" x2="424" y2="38" stroke="rgba(255,255,255,0.08)"/>
+    <circle cx="18" cy="19" r="5" fill="#ff5f56"/>
+    <circle cx="34" cy="19" r="5" fill="#ffbd2e"/>
+    <circle cx="50" cy="19" r="5" fill="#27c93f"/>
+    <text x="212" y="23" text-anchor="middle" fill="#a3adbe" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5" font-weight="600">System Settings</text>
+
+    <!-- Step badge -->
+    <rect x="16" y="52" width="176" height="24" rx="12" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)"/>
+    <text x="28" y="68" fill="#38bdf8" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="700">STEP 1 · ALLOW ONCE</text>
+
+    <!-- Breadcrumb -->
+    <text x="16" y="98" fill="#f4f6f9" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="14" font-weight="700">Privacy &amp; Security</text>
+    <text x="16" y="116" fill="#8b96aa" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5">Scroll down to the Security section</text>
+
+    <!-- Security group box -->
+    <rect x="16" y="130" width="392" height="104" rx="10" fill="#131822" stroke="rgba(255,255,255,0.1)"/>
+    <text x="30" y="152" fill="#9aa5b8" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11" font-weight="600">Security</text>
+    <line x1="30" y1="162" x2="394" y2="162" stroke="rgba(255,255,255,0.07)"/>
+
+    <!-- Blocked notice + Open Anyway button -->
+    <text x="30" y="186" fill="#e5e9f0" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="12" font-weight="500">"Magical Touch" was blocked to</text>
+    <text x="30" y="203" fill="#e5e9f0" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="12" font-weight="500">protect your Mac.</text>
+
+    <!-- Highlighted Open Anyway button -->
+    <rect x="286" y="177" width="106" height="32" rx="8" fill="url(#btnBlue)"/>
+    <rect x="283" y="174" width="112" height="38" rx="10" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-dasharray="4 3"/>
+    <text x="339" y="197" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="12" font-weight="700">Open Anyway</text>
+
+    <!-- Footer caption inside card -->
+    <text x="16" y="258" fill="#a3adbe" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5">Click <tspan fill="#f4f6f9" font-weight="600">Open Anyway</tspan>, then confirm <tspan fill="#f4f6f9" font-weight="600">Open</tspan>.</text>
+    <text x="16" y="275" fill="#7c879a" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11">Direct macOS download · Runs 100% on your Mac</text>
+  </g>
+
+  <!-- Connector arrow -->
+  <g transform="translate(454, 158)">
+    <line x1="0" y1="12" x2="10" y2="12" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <path d="M6 7 L12 12 L6 17" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- PANEL 2: Privacy & Security > Accessibility -->
+  <g transform="translate(472, 24)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="424" height="292" rx="14" fill="#1a202c" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <!-- Window Chrome -->
+    <path d="M0 14 A14 14 0 0 1 14 0 H410 A14 14 0 0 1 424 14 V38 H0 Z" fill="#222938"/>
+    <line x1="0" y1="38" x2="424" y2="38" stroke="rgba(255,255,255,0.08)"/>
+    <circle cx="18" cy="19" r="5" fill="#ff5f56"/>
+    <circle cx="34" cy="19" r="5" fill="#ffbd2e"/>
+    <circle cx="50" cy="19" r="5" fill="#27c93f"/>
+    <text x="212" y="23" text-anchor="middle" fill="#a3adbe" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5" font-weight="600">System Settings</text>
+
+    <!-- Step badge -->
+    <rect x="16" y="52" width="208" height="24" rx="12" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)"/>
+    <text x="28" y="68" fill="#34d399" font-family="ui-monospace, SF Mono, Menlo, monospace" font-size="11" font-weight="700">STEP 2 · ENABLE GESTURES</text>
+
+    <!-- Breadcrumb -->
+    <text x="16" y="98" fill="#f4f6f9" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="14" font-weight="700">Privacy &amp; Security &gt; Accessibility</text>
+    <text x="16" y="116" fill="#8b96aa" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5">Allow Magical Touch to trigger Magic Mouse gestures</text>
+
+    <!-- Accessibility list box -->
+    <rect x="16" y="130" width="392" height="104" rx="10" fill="#131822" stroke="rgba(255,255,255,0.1)"/>
+    <text x="30" y="152" fill="#9aa5b8" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11" font-weight="600">Allow the applications below to control your computer</text>
+    <line x1="30" y1="162" x2="394" y2="162" stroke="rgba(255,255,255,0.07)"/>
+
+    <!-- App row with toggle ON -->
+    <rect x="26" y="172" width="372" height="48" rx="8" fill="rgba(52,211,153,0.07)" stroke="rgba(52,211,153,0.28)"/>
+    <!-- Minimal mouse app badge -->
+    <rect x="38" y="182" width="28" height="28" rx="7" fill="#2563eb"/>
+    <rect x="46" y="187" width="12" height="18" rx="6" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+    <circle cx="52" cy="193" r="1.8" fill="#38bdf8"/>
+
+    <text x="78" y="195" fill="#f4f6f9" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="13" font-weight="600">Magical Touch</text>
+    <text x="78" y="210" fill="#8b96aa" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="10.5">Applications · Runs locally on your Mac</text>
+
+    <!-- macOS Toggle ON -->
+    <rect x="342" y="184" width="42" height="24" rx="12" fill="#22c55e"/>
+    <circle cx="372" cy="196" r="9.5" fill="#ffffff"/>
+
+    <!-- Footer caption inside card -->
+    <text x="16" y="258" fill="#a3adbe" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11.5">Toggle <tspan fill="#f4f6f9" font-weight="600">Magical Touch ON</tspan>, then tap your Magic Mouse.</text>
+    <text x="16" y="275" fill="#7c879a" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, sans-serif" font-size="11">Touch input stays local on your Mac · Works offline, no account</text>
+  </g>
+</svg>
