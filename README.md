@@ -18,7 +18,7 @@ Add silent tap-to-click, 2-finger right-click, 3-finger middle-click, 3-finger d
   - 4 sensitivity/timing sliders, adjustable active surface boundaries, menu bar and login toggles
 - **Pro (14-day full free trial built in, then `$3.00` with `YEAREND` through Dec 31, 2026 PST):**
   - 3-finger drag (trackpad-style dragging and text selection)
-  - CAD / 3D orbit via middle-drag (Blender, Maya, Unity)
+  - CAD / 3D orbit via middle-drag (Blender)
   - 3-finger window swipes (up/down) with 8 configurable actions + two more swipe sets, each on its own modifier key
   - Pinch to zoom and 2-finger rotate
 
